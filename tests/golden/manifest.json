@@ -1,0 +1,1342 @@
+[
+  {
+    "id": "golden_invoice_00",
+    "file": "documents/invoice_00.pdf",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-001",
+      "vendor_name": "Acme Cloud Pvt Ltd 1",
+      "buyer_name": "Northstar Retail 1",
+      "gstin": "27ABCDE1000F1Z5",
+      "invoice_date": "2026-01-10",
+      "due_date": "2026-02-09",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 1.0,
+          "unit_price": 100.0,
+          "tax_rate": 0.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 100.0,
+      "tax_amount": 18.0,
+      "total_amount": 118.0
+    }
+  },
+  {
+    "id": "golden_invoice_01",
+    "file": "documents/invoice_01.pdf",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-002",
+      "vendor_name": "Acme Cloud Pvt Ltd 2",
+      "buyer_name": "Northstar Retail 2",
+      "gstin": "27ABCDE1001F1Z5",
+      "invoice_date": "2026-01-13",
+      "due_date": "2026-02-12",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 2.0,
+          "unit_price": 125.0,
+          "tax_rate": 0.0,
+          "amount": 250.0
+        }
+      ],
+      "subtotal": 250.0,
+      "tax_amount": 45.0,
+      "total_amount": 295.0
+    }
+  },
+  {
+    "id": "golden_invoice_02",
+    "file": "documents/invoice_02.pdf",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-003",
+      "vendor_name": "Acme Cloud Pvt Ltd 3",
+      "buyer_name": "Northstar Retail 3",
+      "gstin": "27ABCDE1002F1Z5",
+      "invoice_date": "2026-01-16",
+      "due_date": "2026-02-15",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 3.0,
+          "unit_price": 150.0,
+          "tax_rate": 0.0,
+          "amount": 450.0
+        }
+      ],
+      "subtotal": 450.0,
+      "tax_amount": 81.0,
+      "total_amount": 531.0
+    }
+  },
+  {
+    "id": "golden_invoice_03",
+    "file": "documents/invoice_03.pdf",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-004",
+      "vendor_name": "Acme Cloud Pvt Ltd 4",
+      "buyer_name": "Northstar Retail 4",
+      "gstin": "27ABCDE1003F1Z5",
+      "invoice_date": "2026-01-19",
+      "due_date": "2026-02-18",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 4.0,
+          "unit_price": 175.0,
+          "tax_rate": 0.0,
+          "amount": 700.0
+        }
+      ],
+      "subtotal": 700.0,
+      "tax_amount": 126.0,
+      "total_amount": 826.0
+    }
+  },
+  {
+    "id": "golden_invoice_04",
+    "file": "documents/invoice_04.pdf",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-005",
+      "vendor_name": "Acme Cloud Pvt Ltd 5",
+      "buyer_name": "Northstar Retail 5",
+      "gstin": "27ABCDE1004F1Z5",
+      "invoice_date": "2026-01-22",
+      "due_date": "2026-02-21",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 5.0,
+          "unit_price": 200.0,
+          "tax_rate": 0.0,
+          "amount": 1000.0
+        }
+      ],
+      "subtotal": 1000.0,
+      "tax_amount": 180.0,
+      "total_amount": 1180.0
+    }
+  },
+  {
+    "id": "golden_invoice_05",
+    "file": "documents/invoice_05.pdf",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-006",
+      "vendor_name": "Acme Cloud Pvt Ltd 6",
+      "buyer_name": "Northstar Retail 6",
+      "gstin": "27ABCDE1005F1Z5",
+      "invoice_date": "2026-01-25",
+      "due_date": "2026-02-24",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 6.0,
+          "unit_price": 225.0,
+          "tax_rate": 0.0,
+          "amount": 1350.0
+        }
+      ],
+      "subtotal": 1350.0,
+      "tax_amount": 243.0,
+      "total_amount": 1593.0
+    }
+  },
+  {
+    "id": "golden_invoice_06",
+    "file": "documents/invoice_06.pdf",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-007",
+      "vendor_name": "Acme Cloud Pvt Ltd 7",
+      "buyer_name": "Northstar Retail 7",
+      "gstin": "27ABCDE1006F1Z5",
+      "invoice_date": "2026-01-28",
+      "due_date": "2026-02-27",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 7.0,
+          "unit_price": 250.0,
+          "tax_rate": 0.0,
+          "amount": 1750.0
+        }
+      ],
+      "subtotal": 1750.0,
+      "tax_amount": 315.0,
+      "total_amount": 2065.0
+    }
+  },
+  {
+    "id": "golden_invoice_07",
+    "file": "documents/invoice_07.pdf",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-008",
+      "vendor_name": "Acme Cloud Pvt Ltd 8",
+      "buyer_name": "Northstar Retail 8",
+      "gstin": "27ABCDE1007F1Z5",
+      "invoice_date": "2026-01-31",
+      "due_date": "2026-03-02",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 8.0,
+          "unit_price": 275.0,
+          "tax_rate": 0.0,
+          "amount": 2200.0
+        }
+      ],
+      "subtotal": 2200.0,
+      "tax_amount": 396.0,
+      "total_amount": 2596.0
+    }
+  },
+  {
+    "id": "golden_invoice_08",
+    "file": "documents/invoice_08.pdf",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-009",
+      "vendor_name": "Acme Cloud Pvt Ltd 9",
+      "buyer_name": "Northstar Retail 9",
+      "gstin": "27ABCDE1008F1Z5",
+      "invoice_date": "2026-02-03",
+      "due_date": "2026-03-05",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 9.0,
+          "unit_price": 300.0,
+          "tax_rate": 0.0,
+          "amount": 2700.0
+        }
+      ],
+      "subtotal": 2700.0,
+      "tax_amount": 486.0,
+      "total_amount": 3186.0
+    }
+  },
+  {
+    "id": "golden_invoice_09",
+    "file": "documents/invoice_09.pdf",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-010",
+      "vendor_name": "Acme Cloud Pvt Ltd 10",
+      "buyer_name": "Northstar Retail 10",
+      "gstin": "27ABCDE1009F1Z5",
+      "invoice_date": "2026-02-06",
+      "due_date": "2026-03-08",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 10.0,
+          "unit_price": 325.0,
+          "tax_rate": 0.0,
+          "amount": 3250.0
+        }
+      ],
+      "subtotal": 3250.0,
+      "tax_amount": 585.0,
+      "total_amount": 3835.0
+    }
+  },
+  {
+    "id": "golden_invoice_10",
+    "file": "documents/invoice_10.docx",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-011",
+      "vendor_name": "Acme Cloud Pvt Ltd 11",
+      "buyer_name": "Northstar Retail 11",
+      "gstin": "27ABCDE1010F1Z5",
+      "invoice_date": "2026-02-09",
+      "due_date": "2026-03-11",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 11.0,
+          "unit_price": 350.0,
+          "tax_rate": 0.0,
+          "amount": 3850.0
+        }
+      ],
+      "subtotal": 3850.0,
+      "tax_amount": 693.0,
+      "total_amount": 4543.0
+    }
+  },
+  {
+    "id": "golden_invoice_11",
+    "file": "documents/invoice_11.docx",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-012",
+      "vendor_name": "Acme Cloud Pvt Ltd 12",
+      "buyer_name": "Northstar Retail 12",
+      "gstin": "27ABCDE1011F1Z5",
+      "invoice_date": "2026-02-12",
+      "due_date": "2026-03-14",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 12.0,
+          "unit_price": 375.0,
+          "tax_rate": 0.0,
+          "amount": 4500.0
+        }
+      ],
+      "subtotal": 4500.0,
+      "tax_amount": 810.0,
+      "total_amount": 5310.0
+    }
+  },
+  {
+    "id": "golden_invoice_12",
+    "file": "documents/invoice_12.docx",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-013",
+      "vendor_name": "Acme Cloud Pvt Ltd 13",
+      "buyer_name": "Northstar Retail 13",
+      "gstin": "27ABCDE1012F1Z5",
+      "invoice_date": "2026-02-15",
+      "due_date": "2026-03-17",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 13.0,
+          "unit_price": 400.0,
+          "tax_rate": 0.0,
+          "amount": 5200.0
+        }
+      ],
+      "subtotal": 5200.0,
+      "tax_amount": 936.0,
+      "total_amount": 6136.0
+    }
+  },
+  {
+    "id": "golden_invoice_13",
+    "file": "documents/invoice_13.png",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-014",
+      "vendor_name": "Acme Cloud Pvt Ltd 14",
+      "buyer_name": "Northstar Retail 14",
+      "gstin": "27ABCDE1013F1Z5",
+      "invoice_date": "2026-02-18",
+      "due_date": "2026-03-20",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 14.0,
+          "unit_price": 425.0,
+          "tax_rate": 0.0,
+          "amount": 5950.0
+        }
+      ],
+      "subtotal": 5950.0,
+      "tax_amount": 1071.0,
+      "total_amount": 7021.0
+    }
+  },
+  {
+    "id": "golden_invoice_14",
+    "file": "documents/invoice_14.png",
+    "doc_type": "invoice",
+    "expected": {
+      "invoice_number": "INV-2026-015",
+      "vendor_name": "Acme Cloud Pvt Ltd 15",
+      "buyer_name": "Northstar Retail 15",
+      "gstin": "27ABCDE1014F1Z5",
+      "invoice_date": "2026-02-21",
+      "due_date": "2026-03-23",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Cloud Compute License",
+          "quantity": 15.0,
+          "unit_price": 450.0,
+          "tax_rate": 0.0,
+          "amount": 6750.0
+        }
+      ],
+      "subtotal": 6750.0,
+      "tax_amount": 1215.0,
+      "total_amount": 7965.0
+    }
+  },
+  {
+    "id": "golden_po_00",
+    "file": "documents/po_00.pdf",
+    "doc_type": "purchase_order",
+    "expected": {
+      "po_number": "PO-2026-101",
+      "buyer_name": "Zenith Logistics 1",
+      "vendor_name": "Apex Hardware Supply 1",
+      "gstin": "29FGHIJ2000K1Z2",
+      "order_date": "2026-01-10",
+      "expected_delivery_date": "2026-01-24",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Industrial Barcode Scanner",
+          "sku": null,
+          "quantity": 2.0,
+          "unit_price": 250.0,
+          "amount": 500.0
+        }
+      ],
+      "tax_amount": 60.0,
+      "total_amount": 560.0
+    }
+  },
+  {
+    "id": "golden_po_01",
+    "file": "documents/po_01.pdf",
+    "doc_type": "purchase_order",
+    "expected": {
+      "po_number": "PO-2026-102",
+      "buyer_name": "Zenith Logistics 2",
+      "vendor_name": "Apex Hardware Supply 2",
+      "gstin": "29FGHIJ2001K1Z2",
+      "order_date": "2026-01-12",
+      "expected_delivery_date": "2026-01-26",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Industrial Barcode Scanner",
+          "sku": null,
+          "quantity": 3.0,
+          "unit_price": 260.0,
+          "amount": 780.0
+        }
+      ],
+      "tax_amount": 93.6,
+      "total_amount": 873.6
+    }
+  },
+  {
+    "id": "golden_po_02",
+    "file": "documents/po_02.pdf",
+    "doc_type": "purchase_order",
+    "expected": {
+      "po_number": "PO-2026-103",
+      "buyer_name": "Zenith Logistics 3",
+      "vendor_name": "Apex Hardware Supply 3",
+      "gstin": "29FGHIJ2002K1Z2",
+      "order_date": "2026-01-14",
+      "expected_delivery_date": "2026-01-28",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Industrial Barcode Scanner",
+          "sku": null,
+          "quantity": 4.0,
+          "unit_price": 270.0,
+          "amount": 1080.0
+        }
+      ],
+      "tax_amount": 129.6,
+      "total_amount": 1209.6
+    }
+  },
+  {
+    "id": "golden_po_03",
+    "file": "documents/po_03.pdf",
+    "doc_type": "purchase_order",
+    "expected": {
+      "po_number": "PO-2026-104",
+      "buyer_name": "Zenith Logistics 4",
+      "vendor_name": "Apex Hardware Supply 4",
+      "gstin": "29FGHIJ2003K1Z2",
+      "order_date": "2026-01-16",
+      "expected_delivery_date": "2026-01-30",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Industrial Barcode Scanner",
+          "sku": null,
+          "quantity": 5.0,
+          "unit_price": 280.0,
+          "amount": 1400.0
+        }
+      ],
+      "tax_amount": 168.0,
+      "total_amount": 1568.0
+    }
+  },
+  {
+    "id": "golden_po_04",
+    "file": "documents/po_04.pdf",
+    "doc_type": "purchase_order",
+    "expected": {
+      "po_number": "PO-2026-105",
+      "buyer_name": "Zenith Logistics 5",
+      "vendor_name": "Apex Hardware Supply 5",
+      "gstin": "29FGHIJ2004K1Z2",
+      "order_date": "2026-01-18",
+      "expected_delivery_date": "2026-02-01",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Industrial Barcode Scanner",
+          "sku": null,
+          "quantity": 6.0,
+          "unit_price": 290.0,
+          "amount": 1740.0
+        }
+      ],
+      "tax_amount": 208.8,
+      "total_amount": 1948.8
+    }
+  },
+  {
+    "id": "golden_po_05",
+    "file": "documents/po_05.pdf",
+    "doc_type": "purchase_order",
+    "expected": {
+      "po_number": "PO-2026-106",
+      "buyer_name": "Zenith Logistics 6",
+      "vendor_name": "Apex Hardware Supply 6",
+      "gstin": "29FGHIJ2005K1Z2",
+      "order_date": "2026-01-20",
+      "expected_delivery_date": "2026-02-03",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Industrial Barcode Scanner",
+          "sku": null,
+          "quantity": 7.0,
+          "unit_price": 300.0,
+          "amount": 2100.0
+        }
+      ],
+      "tax_amount": 252.0,
+      "total_amount": 2352.0
+    }
+  },
+  {
+    "id": "golden_po_06",
+    "file": "documents/po_06.pdf",
+    "doc_type": "purchase_order",
+    "expected": {
+      "po_number": "PO-2026-107",
+      "buyer_name": "Zenith Logistics 7",
+      "vendor_name": "Apex Hardware Supply 7",
+      "gstin": "29FGHIJ2006K1Z2",
+      "order_date": "2026-01-22",
+      "expected_delivery_date": "2026-02-05",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Industrial Barcode Scanner",
+          "sku": null,
+          "quantity": 8.0,
+          "unit_price": 310.0,
+          "amount": 2480.0
+        }
+      ],
+      "tax_amount": 297.6,
+      "total_amount": 2777.6
+    }
+  },
+  {
+    "id": "golden_po_07",
+    "file": "documents/po_07.docx",
+    "doc_type": "purchase_order",
+    "expected": {
+      "po_number": "PO-2026-108",
+      "buyer_name": "Zenith Logistics 8",
+      "vendor_name": "Apex Hardware Supply 8",
+      "gstin": "29FGHIJ2007K1Z2",
+      "order_date": "2026-01-24",
+      "expected_delivery_date": "2026-02-07",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Industrial Barcode Scanner",
+          "sku": null,
+          "quantity": 9.0,
+          "unit_price": 320.0,
+          "amount": 2880.0
+        }
+      ],
+      "tax_amount": 345.6,
+      "total_amount": 3225.6
+    }
+  },
+  {
+    "id": "golden_po_08",
+    "file": "documents/po_08.docx",
+    "doc_type": "purchase_order",
+    "expected": {
+      "po_number": "PO-2026-109",
+      "buyer_name": "Zenith Logistics 9",
+      "vendor_name": "Apex Hardware Supply 9",
+      "gstin": "29FGHIJ2008K1Z2",
+      "order_date": "2026-01-26",
+      "expected_delivery_date": "2026-02-09",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Industrial Barcode Scanner",
+          "sku": null,
+          "quantity": 10.0,
+          "unit_price": 330.0,
+          "amount": 3300.0
+        }
+      ],
+      "tax_amount": 396.0,
+      "total_amount": 3696.0
+    }
+  },
+  {
+    "id": "golden_po_09",
+    "file": "documents/po_09.docx",
+    "doc_type": "purchase_order",
+    "expected": {
+      "po_number": "PO-2026-110",
+      "buyer_name": "Zenith Logistics 10",
+      "vendor_name": "Apex Hardware Supply 10",
+      "gstin": "29FGHIJ2009K1Z2",
+      "order_date": "2026-01-28",
+      "expected_delivery_date": "2026-02-11",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Industrial Barcode Scanner",
+          "sku": null,
+          "quantity": 11.0,
+          "unit_price": 340.0,
+          "amount": 3740.0
+        }
+      ],
+      "tax_amount": 448.8,
+      "total_amount": 4188.8
+    }
+  },
+  {
+    "id": "golden_contract_00",
+    "file": "documents/contract_00.pdf",
+    "doc_type": "contract",
+    "expected": {
+      "contract_title": "Master Services Agreement 1",
+      "contract_number": "MSA-2026-001",
+      "party_a": "Vertex AI Corp 1",
+      "party_b": "Horizon Bank 1",
+      "effective_date": "2026-01-10",
+      "expiration_date": "2027-01-10",
+      "governing_law": "State of Delaware",
+      "contract_value": 50000.0,
+      "currency": "USD",
+      "clauses": [
+        {
+          "clause_id": "1",
+          "title": "Payment Terms",
+          "category": "payment",
+          "summary": "Client shall pay invoices within 30 days of receipt.",
+          "text": "Client shall pay invoices within 30 days of receipt.",
+          "risk_level": "low"
+        },
+        {
+          "clause_id": "2",
+          "title": "Confidentiality",
+          "category": "confidentiality",
+          "summary": "Both parties agree to protect confidential information for 3 years.",
+          "text": "Both parties agree to protect confidential information for 3 years.",
+          "risk_level": "low"
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_contract_01",
+    "file": "documents/contract_01.pdf",
+    "doc_type": "contract",
+    "expected": {
+      "contract_title": "Master Services Agreement 2",
+      "contract_number": "MSA-2026-002",
+      "party_a": "Vertex AI Corp 2",
+      "party_b": "Horizon Bank 2",
+      "effective_date": "2026-01-15",
+      "expiration_date": "2027-01-15",
+      "governing_law": "State of Delaware",
+      "contract_value": 51000.0,
+      "currency": "USD",
+      "clauses": [
+        {
+          "clause_id": "1",
+          "title": "Payment Terms",
+          "category": "payment",
+          "summary": "Client shall pay invoices within 30 days of receipt.",
+          "text": "Client shall pay invoices within 30 days of receipt.",
+          "risk_level": "low"
+        },
+        {
+          "clause_id": "2",
+          "title": "Confidentiality",
+          "category": "confidentiality",
+          "summary": "Both parties agree to protect confidential information for 3 years.",
+          "text": "Both parties agree to protect confidential information for 3 years.",
+          "risk_level": "low"
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_contract_02",
+    "file": "documents/contract_02.pdf",
+    "doc_type": "contract",
+    "expected": {
+      "contract_title": "Master Services Agreement 3",
+      "contract_number": "MSA-2026-003",
+      "party_a": "Vertex AI Corp 3",
+      "party_b": "Horizon Bank 3",
+      "effective_date": "2026-01-20",
+      "expiration_date": "2027-01-20",
+      "governing_law": "State of Delaware",
+      "contract_value": 52000.0,
+      "currency": "USD",
+      "clauses": [
+        {
+          "clause_id": "1",
+          "title": "Payment Terms",
+          "category": "payment",
+          "summary": "Client shall pay invoices within 30 days of receipt.",
+          "text": "Client shall pay invoices within 30 days of receipt.",
+          "risk_level": "low"
+        },
+        {
+          "clause_id": "2",
+          "title": "Confidentiality",
+          "category": "confidentiality",
+          "summary": "Both parties agree to protect confidential information for 3 years.",
+          "text": "Both parties agree to protect confidential information for 3 years.",
+          "risk_level": "low"
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_contract_03",
+    "file": "documents/contract_03.pdf",
+    "doc_type": "contract",
+    "expected": {
+      "contract_title": "Master Services Agreement 4",
+      "contract_number": "MSA-2026-004",
+      "party_a": "Vertex AI Corp 4",
+      "party_b": "Horizon Bank 4",
+      "effective_date": "2026-01-25",
+      "expiration_date": "2027-01-25",
+      "governing_law": "State of Delaware",
+      "contract_value": 53000.0,
+      "currency": "USD",
+      "clauses": [
+        {
+          "clause_id": "1",
+          "title": "Payment Terms",
+          "category": "payment",
+          "summary": "Client shall pay invoices within 30 days of receipt.",
+          "text": "Client shall pay invoices within 30 days of receipt.",
+          "risk_level": "low"
+        },
+        {
+          "clause_id": "2",
+          "title": "Confidentiality",
+          "category": "confidentiality",
+          "summary": "Both parties agree to protect confidential information for 3 years.",
+          "text": "Both parties agree to protect confidential information for 3 years.",
+          "risk_level": "low"
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_contract_04",
+    "file": "documents/contract_04.pdf",
+    "doc_type": "contract",
+    "expected": {
+      "contract_title": "Master Services Agreement 5",
+      "contract_number": "MSA-2026-005",
+      "party_a": "Vertex AI Corp 5",
+      "party_b": "Horizon Bank 5",
+      "effective_date": "2026-01-30",
+      "expiration_date": "2027-01-30",
+      "governing_law": "State of Delaware",
+      "contract_value": 54000.0,
+      "currency": "USD",
+      "clauses": [
+        {
+          "clause_id": "1",
+          "title": "Payment Terms",
+          "category": "payment",
+          "summary": "Client shall pay invoices within 30 days of receipt.",
+          "text": "Client shall pay invoices within 30 days of receipt.",
+          "risk_level": "low"
+        },
+        {
+          "clause_id": "2",
+          "title": "Confidentiality",
+          "category": "confidentiality",
+          "summary": "Both parties agree to protect confidential information for 3 years.",
+          "text": "Both parties agree to protect confidential information for 3 years.",
+          "risk_level": "low"
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_contract_05",
+    "file": "documents/contract_05.pdf",
+    "doc_type": "contract",
+    "expected": {
+      "contract_title": "Master Services Agreement 6",
+      "contract_number": "MSA-2026-006",
+      "party_a": "Vertex AI Corp 6",
+      "party_b": "Horizon Bank 6",
+      "effective_date": "2026-02-04",
+      "expiration_date": "2027-02-04",
+      "governing_law": "State of Delaware",
+      "contract_value": 55000.0,
+      "currency": "USD",
+      "clauses": [
+        {
+          "clause_id": "1",
+          "title": "Payment Terms",
+          "category": "payment",
+          "summary": "Client shall pay invoices within 30 days of receipt.",
+          "text": "Client shall pay invoices within 30 days of receipt.",
+          "risk_level": "low"
+        },
+        {
+          "clause_id": "2",
+          "title": "Confidentiality",
+          "category": "confidentiality",
+          "summary": "Both parties agree to protect confidential information for 3 years.",
+          "text": "Both parties agree to protect confidential information for 3 years.",
+          "risk_level": "low"
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_contract_06",
+    "file": "documents/contract_06.docx",
+    "doc_type": "contract",
+    "expected": {
+      "contract_title": "Master Services Agreement 7",
+      "contract_number": "MSA-2026-007",
+      "party_a": "Vertex AI Corp 7",
+      "party_b": "Horizon Bank 7",
+      "effective_date": "2026-02-09",
+      "expiration_date": "2027-02-09",
+      "governing_law": "State of Delaware",
+      "contract_value": 56000.0,
+      "currency": "USD",
+      "clauses": [
+        {
+          "clause_id": "1",
+          "title": "Payment Terms",
+          "category": "payment",
+          "summary": "Client shall pay invoices within 30 days of receipt.",
+          "text": "Client shall pay invoices within 30 days of receipt.",
+          "risk_level": "low"
+        },
+        {
+          "clause_id": "2",
+          "title": "Confidentiality",
+          "category": "confidentiality",
+          "summary": "Both parties agree to protect confidential information for 3 years.",
+          "text": "Both parties agree to protect confidential information for 3 years.",
+          "risk_level": "low"
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_contract_07",
+    "file": "documents/contract_07.docx",
+    "doc_type": "contract",
+    "expected": {
+      "contract_title": "Master Services Agreement 8",
+      "contract_number": "MSA-2026-008",
+      "party_a": "Vertex AI Corp 8",
+      "party_b": "Horizon Bank 8",
+      "effective_date": "2026-02-14",
+      "expiration_date": "2027-02-14",
+      "governing_law": "State of Delaware",
+      "contract_value": 57000.0,
+      "currency": "USD",
+      "clauses": [
+        {
+          "clause_id": "1",
+          "title": "Payment Terms",
+          "category": "payment",
+          "summary": "Client shall pay invoices within 30 days of receipt.",
+          "text": "Client shall pay invoices within 30 days of receipt.",
+          "risk_level": "low"
+        },
+        {
+          "clause_id": "2",
+          "title": "Confidentiality",
+          "category": "confidentiality",
+          "summary": "Both parties agree to protect confidential information for 3 years.",
+          "text": "Both parties agree to protect confidential information for 3 years.",
+          "risk_level": "low"
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_contract_08",
+    "file": "documents/contract_08.docx",
+    "doc_type": "contract",
+    "expected": {
+      "contract_title": "Master Services Agreement 9",
+      "contract_number": "MSA-2026-009",
+      "party_a": "Vertex AI Corp 9",
+      "party_b": "Horizon Bank 9",
+      "effective_date": "2026-02-19",
+      "expiration_date": "2027-02-19",
+      "governing_law": "State of Delaware",
+      "contract_value": 58000.0,
+      "currency": "USD",
+      "clauses": [
+        {
+          "clause_id": "1",
+          "title": "Payment Terms",
+          "category": "payment",
+          "summary": "Client shall pay invoices within 30 days of receipt.",
+          "text": "Client shall pay invoices within 30 days of receipt.",
+          "risk_level": "low"
+        },
+        {
+          "clause_id": "2",
+          "title": "Confidentiality",
+          "category": "confidentiality",
+          "summary": "Both parties agree to protect confidential information for 3 years.",
+          "text": "Both parties agree to protect confidential information for 3 years.",
+          "risk_level": "low"
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_contract_09",
+    "file": "documents/contract_09.docx",
+    "doc_type": "contract",
+    "expected": {
+      "contract_title": "Master Services Agreement 10",
+      "contract_number": "MSA-2026-010",
+      "party_a": "Vertex AI Corp 10",
+      "party_b": "Horizon Bank 10",
+      "effective_date": "2026-02-24",
+      "expiration_date": "2027-02-24",
+      "governing_law": "State of Delaware",
+      "contract_value": 59000.0,
+      "currency": "USD",
+      "clauses": [
+        {
+          "clause_id": "1",
+          "title": "Payment Terms",
+          "category": "payment",
+          "summary": "Client shall pay invoices within 30 days of receipt.",
+          "text": "Client shall pay invoices within 30 days of receipt.",
+          "risk_level": "low"
+        },
+        {
+          "clause_id": "2",
+          "title": "Confidentiality",
+          "category": "confidentiality",
+          "summary": "Both parties agree to protect confidential information for 3 years.",
+          "text": "Both parties agree to protect confidential information for 3 years.",
+          "risk_level": "low"
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_kyc_00",
+    "file": "documents/kyc_00.pdf",
+    "doc_type": "kyc_form",
+    "expected": {
+      "applicant_name": "Aarav Sharma 1",
+      "entity_name": null,
+      "date_of_birth": "1990-01-10",
+      "pan_number": "ABCDE1230F",
+      "gstin": null,
+      "id_document_type": "PAN Card",
+      "id_document_number": "ABCDE1230F",
+      "address": "100 MG Road Bengaluru",
+      "email": "aarav1@example.com",
+      "phone": "+91 9876543210"
+    }
+  },
+  {
+    "id": "golden_kyc_01",
+    "file": "documents/kyc_01.pdf",
+    "doc_type": "kyc_form",
+    "expected": {
+      "applicant_name": "Aarav Sharma 2",
+      "entity_name": null,
+      "date_of_birth": "1990-02-09",
+      "pan_number": "ABCDE1231F",
+      "gstin": null,
+      "id_document_type": "PAN Card",
+      "id_document_number": "ABCDE1231F",
+      "address": "101 MG Road Bengaluru",
+      "email": "aarav2@example.com",
+      "phone": "+91 9876543211"
+    }
+  },
+  {
+    "id": "golden_kyc_02",
+    "file": "documents/kyc_02.pdf",
+    "doc_type": "kyc_form",
+    "expected": {
+      "applicant_name": "Aarav Sharma 3",
+      "entity_name": null,
+      "date_of_birth": "1990-03-11",
+      "pan_number": "ABCDE1232F",
+      "gstin": null,
+      "id_document_type": "PAN Card",
+      "id_document_number": "ABCDE1232F",
+      "address": "102 MG Road Bengaluru",
+      "email": "aarav3@example.com",
+      "phone": "+91 9876543212"
+    }
+  },
+  {
+    "id": "golden_kyc_03",
+    "file": "documents/kyc_03.pdf",
+    "doc_type": "kyc_form",
+    "expected": {
+      "applicant_name": "Aarav Sharma 4",
+      "entity_name": null,
+      "date_of_birth": "1990-04-10",
+      "pan_number": "ABCDE1233F",
+      "gstin": null,
+      "id_document_type": "PAN Card",
+      "id_document_number": "ABCDE1233F",
+      "address": "103 MG Road Bengaluru",
+      "email": "aarav4@example.com",
+      "phone": "+91 9876543213"
+    }
+  },
+  {
+    "id": "golden_kyc_04",
+    "file": "documents/kyc_04.pdf",
+    "doc_type": "kyc_form",
+    "expected": {
+      "applicant_name": "Aarav Sharma 5",
+      "entity_name": null,
+      "date_of_birth": "1990-05-10",
+      "pan_number": "ABCDE1234F",
+      "gstin": null,
+      "id_document_type": "PAN Card",
+      "id_document_number": "ABCDE1234F",
+      "address": "104 MG Road Bengaluru",
+      "email": "aarav5@example.com",
+      "phone": "+91 9876543214"
+    }
+  },
+  {
+    "id": "golden_kyc_05",
+    "file": "documents/kyc_05.pdf",
+    "doc_type": "kyc_form",
+    "expected": {
+      "applicant_name": "Aarav Sharma 6",
+      "entity_name": null,
+      "date_of_birth": "1990-06-09",
+      "pan_number": "ABCDE1235F",
+      "gstin": null,
+      "id_document_type": "PAN Card",
+      "id_document_number": "ABCDE1235F",
+      "address": "105 MG Road Bengaluru",
+      "email": "aarav6@example.com",
+      "phone": "+91 9876543215"
+    }
+  },
+  {
+    "id": "golden_kyc_06",
+    "file": "documents/kyc_06.pdf",
+    "doc_type": "kyc_form",
+    "expected": {
+      "applicant_name": "Aarav Sharma 7",
+      "entity_name": null,
+      "date_of_birth": "1990-07-09",
+      "pan_number": "ABCDE1236F",
+      "gstin": null,
+      "id_document_type": "PAN Card",
+      "id_document_number": "ABCDE1236F",
+      "address": "106 MG Road Bengaluru",
+      "email": "aarav7@example.com",
+      "phone": "+91 9876543216"
+    }
+  },
+  {
+    "id": "golden_kyc_07",
+    "file": "documents/kyc_07.pdf",
+    "doc_type": "kyc_form",
+    "expected": {
+      "applicant_name": "Aarav Sharma 8",
+      "entity_name": null,
+      "date_of_birth": "1990-08-08",
+      "pan_number": "ABCDE1237F",
+      "gstin": null,
+      "id_document_type": "PAN Card",
+      "id_document_number": "ABCDE1237F",
+      "address": "107 MG Road Bengaluru",
+      "email": "aarav8@example.com",
+      "phone": "+91 9876543217"
+    }
+  },
+  {
+    "id": "golden_bank_00",
+    "file": "documents/bank_00.docx",
+    "doc_type": "bank_statement",
+    "expected": {
+      "bank_name": "Meridian National Bank 1",
+      "account_holder": "Orion Enterprises 1",
+      "account_number_masked": "XXXX-9810",
+      "ifsc_code": "MERI0001234",
+      "statement_period_start": "2026-01-10",
+      "statement_period_end": "2026-02-07",
+      "currency": "INR",
+      "opening_balance": 10000.0,
+      "closing_balance": 11300.0,
+      "transactions": [
+        {
+          "txn_date": "2026-01-12",
+          "description": "Client Wire Deposit",
+          "debit": 0.0,
+          "credit": 2500.0,
+          "balance": 12500.0
+        },
+        {
+          "txn_date": "2026-01-15",
+          "description": "Cloud Infra Debit",
+          "debit": 1200.0,
+          "credit": 0.0,
+          "balance": 11300.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_bank_01",
+    "file": "documents/bank_01.docx",
+    "doc_type": "bank_statement",
+    "expected": {
+      "bank_name": "Meridian National Bank 2",
+      "account_holder": "Orion Enterprises 2",
+      "account_number_masked": "XXXX-9811",
+      "ifsc_code": "MERI0001234",
+      "statement_period_start": "2026-01-17",
+      "statement_period_end": "2026-02-14",
+      "currency": "INR",
+      "opening_balance": 10500.0,
+      "closing_balance": 11800.0,
+      "transactions": [
+        {
+          "txn_date": "2026-01-19",
+          "description": "Client Wire Deposit",
+          "debit": 0.0,
+          "credit": 2500.0,
+          "balance": 13000.0
+        },
+        {
+          "txn_date": "2026-01-22",
+          "description": "Cloud Infra Debit",
+          "debit": 1200.0,
+          "credit": 0.0,
+          "balance": 11800.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_bank_02",
+    "file": "documents/bank_02.docx",
+    "doc_type": "bank_statement",
+    "expected": {
+      "bank_name": "Meridian National Bank 3",
+      "account_holder": "Orion Enterprises 3",
+      "account_number_masked": "XXXX-9812",
+      "ifsc_code": "MERI0001234",
+      "statement_period_start": "2026-01-24",
+      "statement_period_end": "2026-02-21",
+      "currency": "INR",
+      "opening_balance": 11000.0,
+      "closing_balance": 12300.0,
+      "transactions": [
+        {
+          "txn_date": "2026-01-26",
+          "description": "Client Wire Deposit",
+          "debit": 0.0,
+          "credit": 2500.0,
+          "balance": 13500.0
+        },
+        {
+          "txn_date": "2026-01-29",
+          "description": "Cloud Infra Debit",
+          "debit": 1200.0,
+          "credit": 0.0,
+          "balance": 12300.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_bank_03",
+    "file": "documents/bank_03.docx",
+    "doc_type": "bank_statement",
+    "expected": {
+      "bank_name": "Meridian National Bank 4",
+      "account_holder": "Orion Enterprises 4",
+      "account_number_masked": "XXXX-9813",
+      "ifsc_code": "MERI0001234",
+      "statement_period_start": "2026-01-31",
+      "statement_period_end": "2026-02-28",
+      "currency": "INR",
+      "opening_balance": 11500.0,
+      "closing_balance": 12800.0,
+      "transactions": [
+        {
+          "txn_date": "2026-02-02",
+          "description": "Client Wire Deposit",
+          "debit": 0.0,
+          "credit": 2500.0,
+          "balance": 14000.0
+        },
+        {
+          "txn_date": "2026-02-05",
+          "description": "Cloud Infra Debit",
+          "debit": 1200.0,
+          "credit": 0.0,
+          "balance": 12800.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_bank_04",
+    "file": "documents/bank_04.docx",
+    "doc_type": "bank_statement",
+    "expected": {
+      "bank_name": "Meridian National Bank 5",
+      "account_holder": "Orion Enterprises 5",
+      "account_number_masked": "XXXX-9814",
+      "ifsc_code": "MERI0001234",
+      "statement_period_start": "2026-02-07",
+      "statement_period_end": "2026-03-07",
+      "currency": "INR",
+      "opening_balance": 12000.0,
+      "closing_balance": 13300.0,
+      "transactions": [
+        {
+          "txn_date": "2026-02-09",
+          "description": "Client Wire Deposit",
+          "debit": 0.0,
+          "credit": 2500.0,
+          "balance": 14500.0
+        },
+        {
+          "txn_date": "2026-02-12",
+          "description": "Cloud Infra Debit",
+          "debit": 1200.0,
+          "credit": 0.0,
+          "balance": 13300.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_bank_05",
+    "file": "documents/bank_05.docx",
+    "doc_type": "bank_statement",
+    "expected": {
+      "bank_name": "Meridian National Bank 6",
+      "account_holder": "Orion Enterprises 6",
+      "account_number_masked": "XXXX-9815",
+      "ifsc_code": "MERI0001234",
+      "statement_period_start": "2026-02-14",
+      "statement_period_end": "2026-03-14",
+      "currency": "INR",
+      "opening_balance": 12500.0,
+      "closing_balance": 13800.0,
+      "transactions": [
+        {
+          "txn_date": "2026-02-16",
+          "description": "Client Wire Deposit",
+          "debit": 0.0,
+          "credit": 2500.0,
+          "balance": 15000.0
+        },
+        {
+          "txn_date": "2026-02-19",
+          "description": "Cloud Infra Debit",
+          "debit": 1200.0,
+          "credit": 0.0,
+          "balance": 13800.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "golden_bank_06",
+    "file": "documents/bank_06.docx",
+    "doc_type": "bank_statement",
+    "expected": {
+      "bank_name": "Meridian National Bank 7",
+      "account_holder": "Orion Enterprises 7",
+      "account_number_masked": "XXXX-9816",
+      "ifsc_code": "MERI0001234",
+      "statement_period_start": "2026-02-21",
+      "statement_period_end": "2026-03-21",
+      "currency": "INR",
+      "opening_balance": 13000.0,
+      "closing_balance": 14300.0,
+      "transactions": [
+        {
+          "txn_date": "2026-02-23",
+          "description": "Client Wire Deposit",
+          "debit": 0.0,
+          "credit": 2500.0,
+          "balance": 15500.0
+        },
+        {
+          "txn_date": "2026-02-26",
+          "description": "Cloud Infra Debit",
+          "debit": 1200.0,
+          "credit": 0.0,
+          "balance": 14300.0
+        }
+      ]
+    }
+  }
+]

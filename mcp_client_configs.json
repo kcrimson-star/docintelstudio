@@ -1,0 +1,22 @@
+{
+  "notes": "Choose any MCP-compatible client below (VS Code Copilot, Cursor, Windsurf, or Claude Desktop). No Claude Desktop required — you can also run MCP tools directly in the DocIntel Studio 'MCP Tools' tab.",
+  "vscode_or_cursor_mcp": {
+    "servers": {
+      "doc-intel-agent": {
+        "type": "stdio",
+        "command": "c:\\Users\\R4ZE\\Documents\\doc-intel\\.venv\\Scripts\\python.exe",
+        "args": ["-m", "app.mcp_server.server"],
+        "cwd": "c:\\Users\\R4ZE\\Documents\\doc-intel"
+      }
+    }
+  },
+  "claude_desktop_or_windsurf": {
+    "mcpServers": {
+      "doc-intel-agent": {
+        "command": "c:\\Users\\R4ZE\\Documents\\doc-intel\\.venv\\Scripts\\python.exe",
+        "args": ["-m", "app.mcp_server.server"],
+        "cwd": "c:\\Users\\R4ZE\\Documents\\doc-intel"
+      }
+    }
+  }
+}

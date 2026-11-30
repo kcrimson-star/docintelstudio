@@ -1,0 +1,17 @@
+.venv/
+.agents/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+data/
+*.db
+*.sqlite
+*.faiss
+.env
+.streamlit/secrets.toml
+brag-output/composition/.hyperframes/
+brag-output/composition/node_modules/
+dist/
+build/
+*.egg-info/

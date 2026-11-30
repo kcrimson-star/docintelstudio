@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocIntel Studio — Precision Document Intelligence</title>
+  <style>
+    :root {
+      --bg: #07080c;
+      --bg-elev: #0e1017;
+      --surface: rgba(18, 20, 29, 0.72);
+      --surface-solid: #121520;
+      --surface-hover: rgba(28, 32, 46, 0.88);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --spec-top: rgba(255, 255, 255, 0.10);
+      --text: #f4f6fb;
+      --text-muted: #9aa5b8;
+      --text-dim: #687387;
+      --accent: #3b82f6;
+      --accent-2: #6366f1;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-glow: rgba(59, 130, 246, 0.32);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --error: #ef4444;
+      --error-soft: rgba(239, 68, 68, 0.15);
+      --spotlight-color: rgba(99, 155, 255, 0.14);
+      --spotlight-border: rgba(120, 175, 255, 0.42);
+      --shadow-glass: 0 24px 64px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 var(--spec-top);
+      --shadow-bubble: 0 28px 70px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255,255,255,0.12);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      --mono: "SF Mono", "JetBrains Mono", Consolas, ui-monospace, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f5f9;
+      --bg-elev: #ffffff;
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-solid: #ffffff;
+      --surface-hover: rgba(243, 246, 252, 0.96);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --spec-top: rgba(255, 255, 255, 0.9);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #2563eb;
+      --accent-2: #4f46e5;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --accent-glow: rgba(37, 99, 235, 0.22);
+      --spotlight-color: rgba(37, 99, 235, 0.08);
+      --spotlight-border: rgba(37, 99, 235, 0.35);
+      --shadow-glass: 0 20px 50px -16px rgba(15, 23, 42, 0.12), inset 0 1px 0 var(--spec-top);
+      --shadow-bubble: 0 24px 60px -12px rgba(15, 23, 42, 0.22), 0 0 0 1px var(--border-strong);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Animated Depth Aurora + Micro-Grain Texture (kills flat "bland" SaaS look) */
+    .aurora-bg {
+      position: fixed;
+      inset: -10%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(60% 45% at 18% 8%, rgba(59, 130, 246, 0.14), transparent 62%),
+        radial-gradient(50% 40% at 84% 12%, rgba(99, 102, 241, 0.11), transparent 60%),
+        radial-gradient(45% 40% at 62% 88%, rgba(16, 185, 129, 0.08), transparent 62%);
+      animation: auroraDrift 18s ease-in-out infinite alternate;
+      filter: blur(24px);
+    }
+    @keyframes auroraDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-2%, 2.5%, 0) scale(1.04); }
+    }
+
+    .grid-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(128, 140, 165, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(128, 140, 165, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, black 35%, transparent 100%);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 18px 28px 56px;
+    }
+
+    /* Liquid Glass Floating Dock Topbar */
+    .topbar {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 9px 14px;
+      border-radius: 18px;
+      background: var(--surface);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-glass);
+      margin-bottom: 22px;
+      transition: transform 350ms var(--spring), border-color 240ms ease;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      position: relative;
+      width: 36px; height: 36px;
+      border-radius: 11px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 750;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 8px 20px -4px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+    .brand-title { font-weight: 680; font-size: 14.5px; letter-spacing: -0.015em; }
+    .brand-sub { font-size: 11.5px; color: var(--text-muted); }
+
+    /* Sliding Spring Segmented Navigation */
+    .seg-nav {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(128, 138, 156, 0.10);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 13px;
+      gap: 2px;
+    }
+    .seg-indicator {
+      position: absolute;
+      top: 4px; left: 4px;
+      height: calc(100% - 8px);
+      border-radius: 9px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--spec-top);
+      transition: transform 440ms var(--spring), width 440ms var(--spring);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .seg-btn {
+      position: relative; z-index: 1;
+      border: none; background: transparent;
+      color: var(--text-muted);
+      font-family: inherit; font-size: 13px; font-weight: 560;
+      padding: 7px 14px; border-radius: 9px;
+      cursor: pointer; white-space: nowrap;
+      transition: color 200ms ease, transform 160ms var(--spring);
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn:active { transform: scale(0.95); }
+    .seg-btn.active { color: var(--text); }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+
+    .kbd-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 10px;
+      font-size: 12px; font-weight: 550;
+      background: rgba(128, 138, 156, 0.10);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 220ms var(--spring);
+    }
+    .kbd-pill:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-hover); }
+    .kbd-key {
+      font-family: var(--mono); font-size: 10.5px;
+      padding: 1px 5px; border-radius: 5px;
+      background: var(--surface-solid); border: 1px solid var(--border-strong);
+    }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 560;
+      background: var(--success-soft); color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 999px; background: currentColor;
+      box-shadow: 0 0 10px currentColor;
+      animation: pulseRing 2.2s infinite ease-in-out;
+    }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.3); }
+    }
+
+    /* Magnetic Spring Buttons */
+    .btn {
+      position: relative;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-family: inherit; font-size: 13px; font-weight: 560;
+      padding: 8px 14px; border-radius: 10px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 var(--spec-top);
+      transition:
+        transform 220ms var(--spring-bounce),
+        background 200ms ease,
+        border-color 200ms ease,
+        box-shadow 220ms ease;
+      will-change: transform;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .btn:active { transform: scale(0.955) !important; }
+    .btn-primary {
+      background: linear-gradient(180deg, var(--accent), #2563eb);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      box-shadow: 0 10px 24px -6px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-success {
+      background: linear-gradient(180deg, #10b981, #059669);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      box-shadow: 0 10px 24px -6px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+    .btn-ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--text-muted); }
+    .btn-ghost:hover { background: rgba(128, 138, 156, 0.12); color: var(--text); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+
+    /* Stripe/Vercel Cursor Spotlight Card System */
+    .spot-card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-glass);
+      overflow: hidden;
+      transition: transform 320ms var(--spring), border-color 240ms ease, box-shadow 320ms var(--spring);
+    }
+    .spot-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        var(--spotlight-color),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 280ms ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .spot-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        300px circle at var(--mx, 50%) var(--my, 50%),
+        var(--spotlight-border),
+        transparent 65%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 280ms ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .spot-card:hover::before,
+    .spot-card:hover::after { opacity: 1; }
+    .spot-card > * { position: relative; z-index: 1; }
+
+    /* Motion-Blur Panel Entry + Stagger */
+    .view-panel { display: none; }
+    .view-panel.active {
+      display: block;
+      animation: iosSlideBlurIn 480ms var(--spring) both;
+    }
+    @keyframes iosSlideBlurIn {
+      0% { opacity: 0; filter: blur(12px); transform: translateY(16px) scale(0.985); }
+      100% { opacity: 1; filter: blur(0px); transform: translateY(0) scale(1); }
+    }
+    .stagger-in {
+      animation: staggerReveal 520ms var(--spring) backwards;
+      animation-delay: calc(var(--i, 0) * 42ms);
+    }
+    @keyframes staggerReveal {
+      0% { opacity: 0; filter: blur(6px); transform: translateY(10px) scale(0.98); }
+      100% { opacity: 1; filter: blur(0px); transform: translateY(0) scale(1); }
+    }
+
+    /* Bento Grid Hero KPIs */
+    .bento-kpis {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-tile { padding: 18px 20px; border-radius: var(--radius-lg); }
+    .kpi-tile:hover { transform: translateY(-2px); }
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 550; display: flex; justify-content: space-between; align-items: center; }
+    .kpi-val {
+      font-size: 27px; font-weight: 720; letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums; margin-top: 6px;
+    }
+    .kpi-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 3px; }
+
+    /* Pipeline Stepper */
+    .pipeline-rail {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stage-pill {
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 340ms var(--spring);
+    }
+    .stage-pill.done {
+      border-color: rgba(16, 185, 129, 0.32);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.04));
+    }
+    .stage-pill.active {
+      border-color: rgba(59, 130, 246, 0.55);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.16), rgba(59, 130, 246, 0.05));
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .stage-pill.scanning {
+      position: relative;
+      overflow: hidden;
+      border-color: var(--accent);
+    }
+    .stage-pill.scanning::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent);
+      animation: shimmerSweep 1.2s infinite linear;
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .stage-name { font-weight: 650; font-size: 12px; }
+    .stage-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Workbench Split */
+    .workbench {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .card-pad { padding: 20px; }
+    .card-title { font-size: 15px; font-weight: 650; letter-spacing: -0.015em; margin: 0 0 3px; }
+    .card-sub { font-size: 12.5px; color: var(--text-muted); margin: 0 0 14px; }
+
+    .doc-list {
+      display: flex; flex-direction: column; gap: 8px;
+      max-height: 610px; overflow-y: auto; padding-right: 4px;
+    }
+    .doc-item {
+      text-align: left; width: 100%; padding: 12px 13px;
+      border-radius: var(--radius-md);
+      background: rgba(128, 138, 156, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text); cursor: pointer;
+      transition: transform 240ms var(--spring), background 200ms ease, border-color 200ms ease, box-shadow 220ms ease;
+    }
+    .doc-item:hover { background: var(--surface-hover); transform: translateX(3px); border-color: var(--border-strong); }
+    .doc-item:active { transform: scale(0.98); }
+    .doc-item.selected {
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.50);
+      box-shadow: 0 10px 26px -12px var(--accent-glow);
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 8px;
+      border-radius: 999px; font-size: 10.5px; font-weight: 650;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .badge-approved { background: var(--success-soft); color: var(--success); }
+    .badge-pending { background: var(--warning-soft); color: var(--warning); }
+    .badge-type { background: var(--accent-soft); color: var(--accent); }
+    .badge-err { background: var(--error-soft); color: var(--error); }
+
+    /* Confidence Radial Ring */
+    .ring-wrap {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 12px; border-radius: 12px;
+      background: rgba(128, 138, 156, 0.08);
+      border: 1px solid var(--border);
+    }
+    .ring-svg { width: 34px; height: 34px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: rgba(128, 138, 156, 0.22); stroke-width: 3.5; }
+    .ring-fg {
+      fill: none; stroke: var(--success); stroke-width: 3.5; stroke-linecap: round;
+      stroke-dasharray: 88; stroke-dashoffset: 88;
+      transition: stroke-dashoffset 850ms var(--spring), stroke 300ms ease;
+    }
+
+    /* Field Boxes */
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field-box {
+      padding: 13px; border-radius: var(--radius-md);
+      background: rgba(128, 138, 156, 0.04);
+      border: 1px solid var(--border);
+      transition: border-color 220ms ease, background 220ms ease, transform 240ms var(--spring);
+    }
+    .field-box:hover { border-color: var(--border-strong); background: rgba(128, 138, 156, 0.07); }
+    .field-box.full { grid-column: 1 / -1; }
+    .field-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; }
+    .conf-track { width: 100%; height: 4px; border-radius: 999px; background: rgba(128, 138, 156, 0.16); overflow: hidden; margin-bottom: 8px; }
+    .conf-fill { height: 100%; border-radius: 999px; transition: width 760ms var(--spring); }
+
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; background: var(--bg-elev); color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 8px 10px; font-family: inherit; font-size: 13px; outline: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    textarea.mono, pre.mono { font-family: var(--mono); font-size: 12px; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Dropzone with Animated OCR Scan Beam */
+    .dropzone {
+      position: relative; overflow: hidden;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px 24px; text-align: center;
+      background: rgba(128, 138, 156, 0.03);
+      cursor: pointer;
+      transition: border-color 240ms ease, background 240ms ease, transform 300ms var(--spring-bounce);
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent); background: var(--accent-soft); transform: scale(1.01);
+    }
+    .scan-beam {
+      display: none;
+      position: absolute; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), #60a5fa, transparent);
+      box-shadow: 0 0 18px var(--accent);
+      animation: scanSweep 1.35s ease-in-out infinite;
+    }
+    .dropzone.scanning .scan-beam { display: block; }
+    @keyframes scanSweep {
+      0% { top: 6%; opacity: 0.2; }
+      50% { top: 90%; opacity: 1; }
+      100% { top: 6%; opacity: 0.2; }
+    }
+
+    /* Shimmer Skeleton Loader */
+    .shimmer-block {
+      height: 54px; border-radius: 12px;
+      background: linear-gradient(90deg, rgba(128,138,156,0.08) 25%, rgba(128,138,156,0.18) 50%, rgba(128,138,156,0.08) 75%);
+      background-size: 200% 100%;
+      animation: shimmerSlide 1.3s infinite linear;
+    }
+    @keyframes shimmerSlide { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* Command Palette (Ctrl+K / Cmd+K) */
+    .cmd-backdrop {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(4, 6, 10, 0.62);
+      backdrop-filter: blur(8px);
+      display: none; place-items: start center; padding-top: 13vh;
+    }
+    .cmd-backdrop.open { display: grid; animation: fadeIn 180ms ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .cmd-modal {
+      width: 560px; max-width: calc(100vw - 28px);
+      border-radius: 18px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-bubble);
+      overflow: hidden;
+      animation: iosSlideBlurIn 280ms var(--spring);
+    }
+    .cmd-input {
+      width: 100%; border: none !important; border-bottom: 1px solid var(--border) !important;
+      border-radius: 0 !important; padding: 15px 18px !important; font-size: 14.5px !important;
+      box-shadow: none !important;
+    }
+    .cmd-list { max-height: 300px; overflow-y: auto; padding: 8px; }
+    .cmd-item {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 10px; border: none; background: transparent;
+      color: var(--text); font-family: inherit; font-size: 13px; cursor: pointer;
+      transition: background 150ms ease, transform 150ms var(--spring);
+    }
+    .cmd-item:hover { background: var(--accent-soft); transform: translateX(2px); }
+
+    /* FAQ */
+    .faq-item {
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      background: rgba(128, 138, 156, 0.03); overflow: hidden; margin-bottom: 10px;
+      transition: border-color 200ms ease;
+    }
+    .faq-item:hover { border-color: var(--border-strong); }
+    .faq-q {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; background: transparent; border: none; color: var(--text);
+      font-family: inherit; font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer;
+    }
+    .faq-a { max-height: 0; overflow: hidden; padding: 0 16px; color: var(--text-muted); font-size: 13px; transition: max-height 380ms var(--spring), padding 300ms ease; }
+    .faq-item.open .faq-a { max-height: 360px; padding: 0 16px 16px; }
+    .faq-chevron { transition: transform 300ms var(--spring); }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    /* Spotlight Coach-Mark Tutorial */
+    .tour-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(5, 7, 12, 0.54); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 280ms ease; }
+    .tour-backdrop.active { opacity: 1; pointer-events: auto; }
+    .tour-spotlight { position: fixed; z-index: 95; border-radius: 16px; box-shadow: 0 0 0 9999px rgba(5, 7, 12, 0.65), 0 0 0 2px var(--accent); pointer-events: none; transition: all 440ms var(--spring); display: none; }
+    .tour-spotlight.active { display: block; }
+    .tour-bubble {
+      position: fixed; z-index: 100; width: 350px; max-width: calc(100vw - 32px);
+      padding: 18px 19px; border-radius: 18px;
+      background: var(--surface-solid); border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-bubble);
+      opacity: 0; filter: blur(10px); transform: translateY(10px) scale(0.95);
+      pointer-events: none;
+      transition: top 440ms var(--spring), left 440ms var(--spring), opacity 280ms ease, filter 280ms ease, transform 380ms var(--spring-bounce);
+    }
+    .tour-bubble.active { opacity: 1; filter: blur(0px); transform: translateY(0) scale(1); pointer-events: auto; }
+    .tour-step-tag { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+    .tour-title { font-size: 15.5px; font-weight: 680; margin: 4px 0 6px; }
+    .tour-body { font-size: 13px; color: var(--text-muted); margin: 0 0 15px; line-height: 1.5; }
+    .tour-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    /* Toast */
+    .toast-stack { position: fixed; bottom: 22px; right: 22px; z-index: 130; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      padding: 11px 16px; border-radius: 12px; background: var(--surface-solid);
+      border: 1px solid var(--border-strong); box-shadow: var(--shadow-glass);
+      font-size: 13px; animation: iosSlideBlurIn 340ms var(--spring) both;
+    }
+
+    @media (max-width: 1024px) {
+      .bento-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .workbench { grid-template-columns: 1fr; }
+      .pipeline-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .topbar { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-bg"></div>
+  <div class="grid-backdrop"></div>
+
+  <div class="app-shell">
+    <!-- Floating Liquid Glass Dock -->
+    <header class="topbar">
+      <div class="brand" id="tour-brand">
+        <div class="brand-mark">DI</div>
+        <div>
+          <div class="brand-title">DocIntel Studio</div>
+          <div class="brand-sub">Docling · Instructor · LangGraph · sqlite-vec</div>
+        </div>
+      </div>
+
+      <nav class="seg-nav" id="main-nav" aria-label="Primary sections">
+        <div class="seg-indicator" id="seg-indicator"></div>
+        <button class="seg-btn active" data-tab="workbench">Workbench</button>
+        <button class="seg-btn" data-tab="upload" id="tour-upload-nav">Ingest & Batch</button>
+        <button class="seg-btn" data-tab="diff">Contract Diff</button>
+        <button class="seg-btn" data-tab="mcp" id="tour-mcp-nav">MCP Tools</button>
+        <button class="seg-btn" data-tab="faq" id="tour-faq-nav">Guide & FAQ</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="kbd-pill" id="btn-cmdk" title="Open Command Palette">
+          <span>Quick Actions</span><span class="kbd-key">Ctrl K</span>
+        </button>
+        <span class="status-pill"><span class="pulse-dot"></span><span id="health-label">Connecting…</span></span>
+        <button class="btn btn-sm magnetic" id="btn-replay-tour">Tutorial</button>
+        <button class="btn btn-sm magnetic" id="btn-theme">Theme</button>
+      </div>
+    </header>
+
+    <!-- Bento KPI Strip -->
+    <section class="bento-kpis" id="tour-metrics">
+      <div class="spot-card kpi-tile stagger-in" style="--i:0;">
+        <div class="kpi-label">
+          <span>Processed Documents</span>
+          <span class="badge badge-type" id="m-approved-badge">0 Approved</span>
+        </div>
+        <div class="kpi-val" id="m-total">0</div>
+        <div class="kpi-sub">Synced with SQLite + sqlite-vec RAG memory</div>
+      </div>
+      <div class="spot-card kpi-tile stagger-in" style="--i:1;">
+        <div class="kpi-label"><span>Extraction Engine</span></div>
+        <div class="kpi-val" id="m-provider" style="font-size:20px;padding-top:4px;">auto</div>
+        <div class="kpi-sub">Vision GPU optional · local OCR active</div>
+      </div>
+      <div class="spot-card kpi-tile stagger-in" style="--i:2;">
+        <div class="kpi-label"><span>Dynamic Schemas</span></div>
+        <div class="kpi-val" id="m-schemas">6</div>
+        <div class="kpi-sub">Invoice · PO · Contract · KYC · Bank · Loan</div>
+      </div>
+      <div class="spot-card kpi-tile stagger-in" style="--i:3;">
+        <div class="kpi-label"><span>Avg Latency / Page</span></div>
+        <div class="kpi-val" id="m-speed">0.00s</div>
+        <div class="kpi-sub">Measured end-to-end per page</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: WORKBENCH -->
+    <main id="tab-workbench" class="view-panel active">
+      <div class="pipeline-rail" id="tour-pipeline">
+        <div class="stage-pill done stagger-in" style="--i:0;"><div class="stage-name">M1 · Parse & OCR</div><div class="stage-meta">Docling + Camelot</div></div>
+        <div class="stage-pill done stagger-in" style="--i:1;"><div class="stage-name">M2 · Classify</div><div class="stage-meta">Schema + Score</div></div>
+        <div class="stage-pill done stagger-in" style="--i:2;"><div class="stage-name">M4 · RAG Context</div><div class="stage-meta">sqlite-vec + Guide</div></div>
+        <div class="stage-pill done stagger-in" style="--i:3;"><div class="stage-name">M3 · Extract</div><div class="stage-meta">Instructor Pydantic</div></div>
+        <div class="stage-pill done stagger-in" style="--i:4;"><div class="stage-name">M3 · Validate</div><div class="stage-meta">GSTIN · Math · Dates</div></div>
+        <div class="stage-pill active stagger-in" style="--i:5;"><div class="stage-name">M6 · HITL Review</div><div class="stage-meta">Edit · Approve · Learn</div></div>
+      </div>
+
+      <div class="workbench">
+        <aside class="spot-card card-pad">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <h3 class="card-title">Document Queue</h3>
+              <p class="card-sub" style="margin:0;">Select a file to inspect</p>
+            </div>
+            <button class="btn btn-sm" id="btn-refresh">Refresh</button>
+          </div>
+          <div class="doc-list" id="doc-list"></div>
+        </aside>
+
+        <section class="spot-card card-pad" id="tour-editor">
+          <div id="empty-detail" style="padding:56px 20px;text-align:center;color:var(--text-muted);">
+            <div style="font-size:17px;font-weight:650;color:var(--text);margin-bottom:6px;">Workspace Ready</div>
+            <div style="max-width:440px;margin:0 auto 18px;">Drop any PDF, scanned image, or DOCX in <strong>Ingest & Batch</strong>, or press <span class="kbd-key">Ctrl K</span> to launch an action.</div>
+            <button class="btn btn-primary magnetic" onclick="switchTab('upload')">Ingest First Document</button>
+          </div>
+
+          <div id="doc-detail" style="display:none;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:16px;">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <h2 class="card-title" id="d-filename" style="font-size:18px;margin:0;"></h2>
+                  <span class="badge badge-type" id="d-type"></span>
+                  <span class="badge" id="d-status"></span>
+                </div>
+                <div class="card-sub" id="d-meta" style="margin:4px 0 0;"></div>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div class="ring-wrap" title="Overall document confidence">
+                  <svg class="ring-svg" viewBox="0 0 34 34">
+                    <circle class="ring-bg" cx="17" cy="17" r="14" />
+                    <circle class="ring-fg" id="d-ring" cx="17" cy="17" r="14" />
+                  </svg>
+                  <div>
+                    <div style="font-size:10.5px;color:var(--text-muted);">Confidence</div>
+                    <div id="d-ring-pct" style="font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;">95%</div>
+                  </div>
+                </div>
+                <button class="btn btn-sm" onclick="exportDoc('json')">JSON</button>
+                <button class="btn btn-sm" onclick="exportDoc('csv')">CSV</button>
+                <button class="btn btn-sm" onclick="exportDoc('xlsx')">Excel</button>
+                <button class="btn btn-sm magnetic" id="btn-erp">Push ERP</button>
+                <button class="btn btn-success btn-sm magnetic" id="btn-approve">Approve & Teach M4</button>
+              </div>
+            </div>
+
+            <div id="d-errors" style="display:none;padding:11px 14px;border-radius:11px;background:var(--error-soft);border:1px solid rgba(239,68,68,0.28);color:var(--error);font-size:12.5px;margin-bottom:14px;"></div>
+
+            <div class="field-grid" id="d-fields"></div>
+
+            <details style="margin-top:16px;">
+              <summary style="cursor:pointer;font-size:12.5px;color:var(--text-muted);font-weight:580;">Inspect Raw Parsed Markdown & OCR Output</summary>
+              <textarea id="d-raw" class="mono" rows="8" readonly style="margin-top:8px;"></textarea>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- TAB 2: INGEST & BATCH -->
+    <section id="tab-upload" class="view-panel">
+      <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:18px;">
+        <div class="spot-card card-pad">
+          <h3 class="card-title">Single Document Ingestion</h3>
+          <p class="card-sub">Supports PDF, PNG, JPG, and DOCX. Automated safety checks block encrypted PDFs, blurry scans, and &gt;100 page files.</p>
+
+          <div class="dropzone" id="dropzone">
+            <div class="scan-beam"></div>
+            <div style="font-size:15.5px;font-weight:650;margin-bottom:6px;">Drop document here or click to browse</div>
+            <div style="font-size:12.5px;color:var(--text-muted);">Invoices · Purchase Orders · Contracts · KYC Forms · Bank Statements</div>
+            <input type="file" id="file-input" accept=".pdf,.png,.jpg,.jpeg,.docx" hidden />
+          </div>
+
+          <div style="display:flex;gap:12px;align-items:center;margin-top:14px;">
+            <div style="flex:1;">
+              <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">Schema Hint</label>
+              <select id="upload-doc-type"><option value="auto">Auto-Classify (Recommended)</option></select>
+            </div>
+            <button class="btn btn-primary magnetic" id="btn-upload-go" style="margin-top:18px;">Run Extraction</button>
+          </div>
+          <div id="upload-status" style="margin-top:12px;font-size:12.5px;color:var(--text-muted);"></div>
+          <div id="upload-shimmer" style="display:none;margin-top:12px;gap:8px;flex-direction:column;">
+            <div class="shimmer-block"></div>
+            <div class="shimmer-block" style="height:36px;width:72%;"></div>
+          </div>
+        </div>
+
+        <div class="spot-card card-pad">
+          <h3 class="card-title">Batch Directory Processor</h3>
+          <p class="card-sub">Ingest every valid document in a local folder with one click.</p>
+          <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">Server Folder Path</label>
+          <input type="text" id="batch-dir" value="tests/golden/documents" />
+          <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+            <button class="btn btn-primary magnetic" id="btn-batch-go">Process Folder</button>
+          </div>
+          <pre id="batch-result" class="mono" style="margin-top:12px;font-size:11.5px;color:var(--text-muted);max-height:200px;overflow:auto;"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONTRACT DIFF -->
+    <section id="tab-diff" class="view-panel">
+      <div class="spot-card card-pad">
+        <h3 class="card-title">Contract Clause Comparison</h3>
+        <p class="card-sub">Compare two contract versions (PDF or DOCX) to extract structured clauses and highlight every modification, addition, and risk shift.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;">
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">Contract Version A</label>
+            <input type="file" id="diff-a" accept=".pdf,.docx" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">Contract Version B</label>
+            <input type="file" id="diff-b" accept=".pdf,.docx" />
+          </div>
+          <button class="btn btn-primary magnetic" id="btn-diff-go">Compare Clauses</button>
+        </div>
+        <div id="diff-output" style="margin-top:18px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MCP PLAYGROUND -->
+    <section id="tab-mcp" class="view-panel">
+      <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:18px;">
+        <div class="spot-card card-pad">
+          <h3 class="card-title">Built-in MCP Client & Playground</h3>
+          <p class="card-sub">Invoke <code>classify_document</code>, <code>extract_fields</code>, and <code>list_schemas</code> over the official MCP SDK without Claude Desktop.</p>
+          <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">MCP Tool</label>
+          <select id="mcp-tool">
+            <option value="list_schemas">list_schemas</option>
+            <option value="classify_document">classify_document</option>
+            <option value="extract_fields">extract_fields</option>
+          </select>
+          <label style="font-size:12px;color:var(--text-muted);display:block;margin:12px 0 4px;">Arguments (JSON)</label>
+          <textarea id="mcp-args" class="mono" rows="7">{}</textarea>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <button class="btn btn-primary magnetic" id="btn-mcp-run">Invoke MCP Tool</button>
+            <button class="btn btn-sm" id="btn-mcp-sample">Load Invoice Sample</button>
+          </div>
+        </div>
+        <div class="spot-card card-pad">
+          <h3 class="card-title">MCP JSON-RPC Output</h3>
+          <p class="card-sub">Live payload returned by <code>app/mcp_server/server.py</code></p>
+          <pre id="mcp-output" class="mono" style="margin:0;padding:14px;border-radius:12px;background:var(--bg-elev);border:1px solid var(--border);max-height:370px;overflow:auto;">Click "Invoke MCP Tool" to run.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FAQ -->
+    <section id="tab-faq" class="view-panel">
+      <div class="spot-card card-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <div>
+            <h3 class="card-title">Frequently Asked Questions & Architecture Guide</h3>
+            <p class="card-sub" style="margin:0;">Clear answers on Vision LLMs, MCP clients, unified startup, and custom schemas.</p>
+          </div>
+          <input type="text" id="faq-search" placeholder="Filter FAQ (vision, mcp, gstin, schema)…" style="max-width:300px;" />
+        </div>
+        <div id="faq-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmd-backdrop">
+    <div class="cmd-modal" role="dialog" aria-modal="true">
+      <input type="text" class="cmd-input" id="cmd-input" placeholder="Type a command or jump to view…" />
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Spotlight Coach-Mark Tutorial -->
+  <div class="tour-backdrop" id="tour-backdrop"></div>
+  <div class="tour-spotlight" id="tour-spotlight"></div>
+  <div class="tour-bubble" id="tour-bubble" role="dialog" aria-modal="true">
+    <div class="tour-step-tag" id="tour-step-tag">Step 1 of 6</div>
+    <div class="tour-title" id="tour-title">Welcome</div>
+    <p class="tour-body" id="tour-body"></p>
+    <div class="tour-footer">
+      <button class="btn btn-ghost btn-sm" id="tour-skip">Skip Tutorial</button>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-sm" id="tour-back">Back</button>
+        <button class="btn btn-primary btn-sm" id="tour-next">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script>
+    const state = { docs: [], selectedId: null, schemas: [], activeTab: "workbench", tourStep: 0 };
+
+    const FAQS = [
+      {
+        q: "Do I really need a Vision LLM like Qwen-VL or Claude?",
+        a: "No. Out of the box (DOC_INTEL_LLM_PROVIDER=auto), DocIntel parses PDFs, DOCX, and crisp PNG/JPG scans using Docling + RapidOCR + pypdf + deterministic structured rules (96% classification accuracy & 94.77% F1 on our 50-doc golden benchmark). A Vision LLM (Ollama Qwen2.5-VL or Claude) is optional for complex or handwritten scans."
+      },
+      {
+        q: "I don't have Claude Desktop — how do I use MCP?",
+        a: "Use the built-in 'MCP Tools' playground right here in DocIntel Studio, or connect Antigravity, VS Code Copilot, Cursor, or Windsurf using the ready-to-paste configs in mcp_client_configs.json."
+      },
+      {
+        q: "How do I start everything with one command?",
+        a: "Run `python run.py` (or double-click `start.bat` on Windows). It launches FastAPI + DocIntel Studio at http://localhost:8000 and opens your browser automatically."
+      },
+      {
+        q: "What happens when I click 'Approve & Teach M4'?",
+        a: "Your edited JSON is validated against the Pydantic schema, saved as approved in SQLite, and embedded into the sqlite-vec vector store so future documents of the same type retrieve it as a few-shot RAG example."
+      },
+      {
+        q: "Why did my upload fail with HTTP 400 or 422?",
+        a: "Safety guardrails reject unsupported file extensions (400), password-protected PDFs (422), blurry scans below the Laplacian sharpness threshold (422), and PDFs exceeding 100 pages (422)."
+      },
+      {
+        q: "How do I add a new document schema?",
+        a: "Create a BaseDocumentSchema subclass in app/schemas/my_type.py and register it in app/config.py under schema_registry_modules. The classifier, validator, Field Guide RAG, API, and MCP tools load it dynamically."
+      }
+    ];
+
+    const TOUR_STEPS = [
+      { target: "#tour-brand", tab: "workbench", title: "Welcome to DocIntel Studio", body: "Powered by Liquid Glass surfaces, Bento hierarchy, Cursor Spotlight illumination, and Ctrl+K command navigation. Let's take a quick tour." },
+      { target: "#tour-pipeline", tab: "workbench", title: "Stateful LangGraph Pipeline", body: "Documents flow through M1 Parse -> M2 Classify -> M4 RAG Context -> M3 Extract -> Validation & Self-Correction Retry -> Confidence." },
+      { target: "#tour-editor", tab: "workbench", title: "HITL Confidence Workbench", body: "Inspect the radial confidence gauge and per-field bars, edit low-confidence values, export JSON/CSV/Excel, or click Approve & Teach M4." },
+      { target: "#tour-upload-nav", tab: "upload", title: "Ingest & Batch Processing", body: "Drop PDFs, scanned images, or DOCX files with animated OCR scanning, or batch-ingest an entire folder." },
+      { target: "#tour-mcp-nav", tab: "mcp", title: "Built-in MCP Playground", body: "Invoke classify_document, extract_fields, and list_schemas live without needing Claude Desktop." },
+      { target: "#tour-faq-nav", tab: "faq", title: "Guide, FAQ & Shortcuts", body: "Search answers anytime or press Ctrl+K anywhere to jump between views and actions." }
+    ];
+
+    // Cursor Spotlight Tracker (Stripe/Vercel border & radial glow)
+    document.addEventListener("pointermove", (e) => {
+      document.querySelectorAll(".spot-card").forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Magnetic Buttons
+    document.querySelectorAll(".magnetic").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+    });
+
+    function animateNumber(el, target, suffix = "", decimals = 0) {
+      const start = parseFloat(el.dataset.val || "0") || 0;
+      const startTime = performance.now();
+      const dur = 520;
+      function frame(now) {
+        const p = Math.min(1, (now - startTime) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = start + (target - start) * eased;
+        el.textContent = cur.toFixed(decimals) + suffix;
+        if (p < 1) requestAnimationFrame(frame);
+        else el.dataset.val = String(target);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function toast(msg, isError = false) {
+      const stack = document.getElementById("toast-stack");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.style.borderColor = isError ? "rgba(239,68,68,0.45)" : "rgba(16,185,129,0.45)";
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 3200);
+    }
+
+    function updateSegmentedIndicator() {
+      const nav = document.getElementById("main-nav");
+      const active = nav.querySelector(".seg-btn.active");
+      const ind = document.getElementById("seg-indicator");
+      if (!active || !ind) return;
+      ind.style.width = active.offsetWidth + "px";
+      ind.style.transform = `translateX(${active.offsetLeft - 4}px)`;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".view-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
+      updateSegmentedIndicator();
+    }
+
+    document.querySelectorAll(".seg-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+
+    async function loadHealthAndSchemas() {
+      try {
+        const [h, s] = await Promise.all([fetch("/health").then((r) => r.json()), fetch("/schemas").then((r) => r.json())]);
+        document.getElementById("health-label").textContent = "Online";
+        document.getElementById("m-provider").textContent = h.llm_provider || "auto";
+        state.schemas = s.schemas || [];
+        animateNumber(document.getElementById("m-schemas"), state.schemas.length);
+        const sel = document.getElementById("upload-doc-type");
+        sel.innerHTML = `<option value="auto">Auto-Classify (Recommended)</option>` +
+          state.schemas.map((sc) => `<option value="${sc.doc_type}">${sc.doc_type}</option>`).join("");
+      } catch {
+        document.getElementById("health-label").textContent = "Offline";
+      }
+    }
+
+    async function loadDocuments() {
+      const res = await fetch("/documents").then((r) => r.json());
+      state.docs = res.documents || [];
+      animateNumber(document.getElementById("m-total"), state.docs.length);
+      const approved = state.docs.filter((d) => d.status === "approved").length;
+      document.getElementById("m-approved-badge").textContent = `${approved} Approved`;
+      const avgSpeed = state.docs.length ? state.docs.reduce((a, d) => a + (d.time_per_page_seconds || 0), 0) / state.docs.length : 0;
+      animateNumber(document.getElementById("m-speed"), avgSpeed, "s", 2);
+
+      renderDocList();
+      if (!state.selectedId && state.docs.length > 0) selectDoc(state.docs[0].id);
+      else if (state.selectedId) {
+        const found = state.docs.find((d) => d.id === state.selectedId);
+        if (found) renderDocDetail(found);
+      }
+    }
+
+    function renderDocList() {
+      const list = document.getElementById("doc-list");
+      if (!state.docs.length) {
+        list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:12.5px;">Queue is empty.</div>`;
+        return;
+      }
+      list.innerHTML = state.docs.map((d, idx) => {
+        const sel = d.id === state.selectedId ? "selected" : "";
+        const stClass = d.status === "approved" ? "badge-approved" : "badge-pending";
+        return `
+          <button class="doc-item stagger-in ${sel}" style="--i:${idx};" onclick="selectDoc('${d.id}')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${d.filename}</strong>
+              <span class="badge ${stClass}">${d.status === "approved" ? "Approved" : "Review"}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11.5px;color:var(--text-muted);">
+              <span>${d.doc_type} · ${Math.round((d.doc_type_confidence || 0) * 100)}%</span>
+              <span>${(d.time_per_page_seconds || 0).toFixed(2)}s/pg</span>
+            </div>
+          </button>`;
+      }).join("");
+    }
+
+    function selectDoc(id) {
+      state.selectedId = id;
+      renderDocList();
+      const doc = state.docs.find((d) => d.id === id);
+      if (doc) renderDocDetail(doc);
+    }
+
+    function renderDocDetail(doc) {
+      document.getElementById("empty-detail").style.display = "none";
+      const detail = document.getElementById("doc-detail");
+      detail.style.display = "block";
+      document.getElementById("d-filename").textContent = doc.filename;
+      document.getElementById("d-type").textContent = doc.doc_type;
+      const st = document.getElementById("d-status");
+      st.textContent = doc.status;
+      st.className = "badge " + (doc.status === "approved" ? "badge-approved" : "badge-pending");
+      document.getElementById("d-meta").textContent = `${doc.page_count} page(s) · parser: ${doc.parser_backend} · retries: ${doc.retry_count} · ${doc.time_per_page_seconds}s/page`;
+
+      const errBox = document.getElementById("d-errors");
+      if (doc.validation_errors && doc.validation_errors.length) {
+        errBox.style.display = "block";
+        errBox.innerHTML = "<strong>Validation Warnings:</strong><br>" + doc.validation_errors.map((e) => `• ${e}`).join("<br>");
+      } else {
+        errBox.style.display = "none";
+      }
+
+      const data = doc.corrected_data || doc.extracted_data || {};
+      const confs = doc.field_confidences || {};
+      const confVals = Object.values(confs).map(Number);
+      const avgConf = confVals.length ? confVals.reduce((a, b) => a + b, 0) / confVals.length : 0.9;
+      const ring = document.getElementById("d-ring");
+      const offset = 88 * (1 - avgConf);
+      ring.style.strokeDashoffset = offset.toFixed(1);
+      ring.style.stroke = avgConf >= 0.85 ? "var(--success)" : (avgConf >= 0.75 ? "var(--warning)" : "var(--error)");
+      document.getElementById("d-ring-pct").textContent = `${Math.round(avgConf * 100)}%`;
+
+      document.getElementById("d-fields").innerHTML = Object.entries(data).map(([k, v], idx) => {
+        const score = Number(confs[k] ?? 0.85);
+        const pct = Math.round(score * 100);
+        const color = score >= 0.85 ? "var(--success)" : (score >= 0.75 ? "var(--warning)" : "var(--error)");
+        const isComplex = typeof v === "object" && v !== null;
+        const inputHtml = isComplex
+          ? `<textarea class="mono" data-field="${k}" data-type="json" rows="4">${JSON.stringify(v, null, 2)}</textarea>`
+          : (typeof v === "number"
+              ? `<input type="number" step="any" data-field="${k}" data-type="number" value="${v}" />`
+              : `<input type="text" data-field="${k}" data-type="text" value="${v ?? ""}" />`);
+        return `
+          <div class="field-box stagger-in ${isComplex ? "full" : ""}" style="--i:${idx};">
+            <div class="field-head">
+              <span style="font-weight:620;">${k}</span>
+              <span style="color:${color};font-variant-numeric:tabular-nums;font-weight:700;">${pct}%</span>
+            </div>
+            <div class="conf-track"><div class="conf-fill" style="width:${pct}%;background:${color};"></div></div>
+            ${inputHtml}
+          </div>`;
+      }).join("");
+      document.getElementById("d-raw").value = doc.raw_text || "";
+    }
+
+    document.getElementById("btn-approve").addEventListener("click", async () => {
+      if (!state.selectedId) return;
+      const btn = document.getElementById("btn-approve");
+      const doc = state.docs.find((d) => d.id === state.selectedId);
+      const corrected = {};
+      document.querySelectorAll("#d-fields [data-field]").forEach((el) => {
+        const k = el.dataset.field, t = el.dataset.type;
+        corrected[k] = t === "json" ? JSON.parse(el.value) : (t === "number" ? Number(el.value) : (el.value === "" ? null : el.value));
+      });
+      const res = await fetch(`/documents/${doc.id}/approve`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ corrected_data: corrected, doc_type: doc.doc_type }),
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        toast("Validation failed: " + JSON.stringify(err.detail), true);
+        return;
+      }
+      btn.textContent = "✓ Saved to M4 RAG";
+      setTimeout(() => { btn.textContent = "Approve & Teach M4"; }, 1800);
+      toast("Approved & saved to sqlite-vec Example Store!");
+      await loadDocuments();
+    });
+
+    function exportDoc(fmt) { if (state.selectedId) window.open(`/documents/${state.selectedId}/export/${fmt}`, "_blank"); }
+
+    document.getElementById("btn-erp").addEventListener("click", async () => {
+      if (!state.selectedId) return;
+      const res = await fetch(`/integrations/push_erp/${state.selectedId}`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target_system: "google_sheets" }),
+      }).then((r) => r.json());
+      toast(`Synced (${res.integration_id}) to ${res.target_system}`);
+    });
+
+    const dz = document.getElementById("dropzone");
+    const fi = document.getElementById("file-input");
+    dz.addEventListener("click", () => fi.click());
+    dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz.addEventListener("drop", (e) => {
+      e.preventDefault(); dz.classList.remove("dragover");
+      if (e.dataTransfer.files.length) fi.files = e.dataTransfer.files;
+      if (fi.files[0]) document.getElementById("upload-status").textContent = `Ready: ${fi.files[0].name}`;
+    });
+    fi.addEventListener("change", () => {
+      if (fi.files[0]) document.getElementById("upload-status").textContent = `Ready: ${fi.files[0].name}`;
+    });
+
+    document.getElementById("btn-upload-go").addEventListener("click", async () => {
+      if (!fi.files[0]) { toast("Choose a file first", true); return; }
+      const statusEl = document.getElementById("upload-status");
+      const shim = document.getElementById("upload-shimmer");
+      dz.classList.add("scanning");
+      shim.style.display = "flex";
+      statusEl.textContent = "Scanning with Docling OCR & LangGraph…";
+
+      const form = new FormData();
+      form.append("file", fi.files[0]);
+      form.append("doc_type", document.getElementById("upload-doc-type").value);
+
+      const res = await fetch("/upload", { method: "POST", body: form });
+      const data = await res.json();
+      dz.classList.remove("scanning");
+      shim.style.display = "none";
+
+      if (!res.ok) {
+        statusEl.textContent = `Error: ${data.detail}`;
+        toast(data.detail || "Upload failed", true);
+        return;
+      }
+      statusEl.textContent = `Classified as ${data.doc_type} (${Math.round(data.doc_type_confidence * 100)}%)`;
+      toast(`Extracted ${data.filename} as ${data.doc_type}`);
+      state.selectedId = data.id;
+      await loadDocuments();
+      switchTab("workbench");
+    });
+
+    document.getElementById("btn-batch-go").addEventListener("click", async () => {
+      const dir = document.getElementById("batch-dir").value;
+      const out = document.getElementById("batch-result");
+      out.textContent = "Processing directory…";
+      const data = await fetch("/batch", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ directory: dir }),
+      }).then((r) => r.json());
+      out.textContent = JSON.stringify({ total_files: data.total_files, succeeded: data.succeeded, failed: data.failed }, null, 2);
+      await loadDocuments();
+      toast(`Batch finished: ${data.succeeded}/${data.total_files} succeeded`);
+    });
+
+    document.getElementById("btn-diff-go").addEventListener("click", async () => {
+      const a = document.getElementById("diff-a").files[0], b = document.getElementById("diff-b").files[0];
+      if (!a || !b) { toast("Select both contracts", true); return; }
+      const form = new FormData(); form.append("file_a", a); form.append("file_b", b);
+      const res = await fetch("/compare_contracts", { method: "POST", body: form }).then((r) => r.json());
+      document.getElementById("diff-output").innerHTML =
+        `<div style="margin-bottom:12px;font-weight:650;">Changed clauses: ${res.total_changed} (Added: ${res.added.length}, Modified: ${res.modified.length}, Removed: ${res.removed.length})</div>` +
+        (res.changed_clauses || []).map((c, idx) => `
+          <div class="field-box stagger-in" style="--i:${idx};margin-bottom:10px;">
+            <span class="badge ${c.change_type === "added" ? "badge-approved" : (c.change_type === "removed" ? "badge-err" : "badge-type")}">${c.change_type}</span>
+            <strong style="margin-left:8px;">${c.clause_id || ""} ${c.title || ""}</strong>
+            <pre class="mono" style="margin:8px 0 0;white-space:pre-wrap;color:var(--text-muted);">${c.diff || c.new_text || c.old_text || ""}</pre>
+          </div>`).join("");
+    });
+
+    document.getElementById("btn-mcp-sample").addEventListener("click", () => {
+      document.getElementById("mcp-tool").value = "extract_fields";
+      document.getElementById("mcp-args").value = JSON.stringify({
+        text: "TAX INVOICE\nInvoice Number: INV-MCP-77\nVendor Name: Nimbus AI\nGSTIN: 27ABCDE1234F1Z5\nInvoice Date: 2026-06-01\nDue Date: 2026-06-30\nAPI Credits qty 2 x 500.00 = 1000.00\nTax Amount: INR 180.00\nTotal Amount: INR 1180.00",
+        doc_type: "auto"
+      }, null, 2);
+    });
+
+    document.getElementById("btn-mcp-run").addEventListener("click", async () => {
+      const tool = document.getElementById("mcp-tool").value;
+      const args = JSON.parse(document.getElementById("mcp-args").value || "{}");
+      const res = await fetch("/mcp/call", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tool, arguments: args }),
+      }).then((r) => r.json());
+      document.getElementById("mcp-output").textContent = JSON.stringify(res, null, 2);
+    });
+
+    function renderFaq(filter = "") {
+      const q = filter.trim().toLowerCase();
+      document.getElementById("faq-list").innerHTML = FAQS
+        .filter((f) => !q || f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q))
+        .map((f, idx) => `
+          <div class="faq-item ${idx === 0 ? "open" : ""}">
+            <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>${f.q}</span><span class="faq-chevron">▾</span>
+            </button>
+            <div class="faq-a">${f.a}</div>
+          </div>`).join("");
+    }
+    document.getElementById("faq-search").addEventListener("input", (e) => renderFaq(e.target.value));
+
+    // Command Palette (Ctrl+K)
+    const COMMANDS = [
+      { label: "Go to Workbench", hint: "Tab", run: () => switchTab("workbench") },
+      { label: "Go to Ingest & Batch", hint: "Upload", run: () => switchTab("upload") },
+      { label: "Go to Contract Diff", hint: "Compare", run: () => switchTab("diff") },
+      { label: "Go to MCP Playground", hint: "Tools", run: () => switchTab("mcp") },
+      { label: "Go to Guide & FAQ", hint: "Help", run: () => switchTab("faq") },
+      { label: "Replay Guided Tutorial", hint: "Tour", run: () => showTourStep(0) },
+      { label: "Toggle Light / Dark Theme", hint: "Theme", run: () => document.getElementById("btn-theme").click() },
+      { label: "Refresh Queue", hint: "Sync", run: () => loadDocuments() },
+    ];
+    function openCmdk() {
+      document.getElementById("cmd-backdrop").classList.add("open");
+      const inp = document.getElementById("cmd-input");
+      inp.value = ""; renderCmds(""); inp.focus();
+    }
+    function closeCmdk() { document.getElementById("cmd-backdrop").classList.remove("open"); }
+    function renderCmds(q) {
+      const low = q.toLowerCase();
+      document.getElementById("cmd-list").innerHTML = COMMANDS
+        .filter((c) => !low || c.label.toLowerCase().includes(low))
+        .map((c, idx) => `<button class="cmd-item" data-cidx="${idx}"><span>${c.label}</span><span class="kbd-key">${c.hint}</span></button>`)
+        .join("");
+      document.querySelectorAll("#cmd-list .cmd-item").forEach((el) => {
+        el.addEventListener("click", () => {
+          const filtered = COMMANDS.filter((c) => !low || c.label.toLowerCase().includes(low));
+          filtered[Number(el.dataset.cidx)].run();
+          closeCmdk();
+        });
+      });
+    }
+    document.getElementById("btn-cmdk").addEventListener("click", openCmdk);
+    document.getElementById("cmd-backdrop").addEventListener("click", (e) => { if (e.target.id === "cmd-backdrop") closeCmdk(); });
+    document.getElementById("cmd-input").addEventListener("input", (e) => renderCmds(e.target.value));
+
+    // Guided Bubble Tutorial
+    function showTourStep(index) {
+      state.tourStep = index;
+      const step = TOUR_STEPS[index];
+      if (!step) return closeTour();
+      switchTab(step.tab);
+      requestAnimationFrame(() => {
+        const el = document.querySelector(step.target);
+        const spot = document.getElementById("tour-spotlight");
+        const bubble = document.getElementById("tour-bubble");
+        document.getElementById("tour-backdrop").classList.add("active");
+        bubble.classList.add("active");
+        document.getElementById("tour-step-tag").textContent = `Step ${index + 1} of ${TOUR_STEPS.length}`;
+        document.getElementById("tour-title").textContent = step.title;
+        document.getElementById("tour-body").textContent = step.body;
+        document.getElementById("tour-back").style.display = index === 0 ? "none" : "inline-flex";
+        document.getElementById("tour-next").textContent = index === TOUR_STEPS.length - 1 ? "Finish" : "Next";
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          spot.classList.add("active");
+          spot.style.top = (rect.top - 6) + "px";
+          spot.style.left = (rect.left - 6) + "px";
+          spot.style.width = (rect.width + 12) + "px";
+          spot.style.height = (rect.height + 12) + "px";
+          let top = rect.bottom + 14;
+          if (top + 215 > window.innerHeight) top = Math.max(16, rect.top - 215);
+          bubble.style.top = top + "px";
+          bubble.style.left = Math.min(Math.max(16, rect.left), window.innerWidth - 366) + "px";
+        }
+      });
+    }
+    function closeTour() {
+      document.getElementById("tour-backdrop").classList.remove("active");
+      document.getElementById("tour-spotlight").classList.remove("active");
+      document.getElementById("tour-bubble").classList.remove("active");
+      localStorage.setItem("docintel_tour_seen", "1");
+    }
+    document.getElementById("tour-next").addEventListener("click", () => state.tourStep + 1 >= TOUR_STEPS.length ? closeTour() : showTourStep(state.tourStep + 1));
+    document.getElementById("tour-back").addEventListener("click", () => state.tourStep > 0 && showTourStep(state.tourStep - 1));
+    document.getElementById("tour-skip").addEventListener("click", closeTour);
+    document.getElementById("btn-replay-tour").addEventListener("click", () => showTourStep(0));
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmdk(); return; }
+      if (e.key === "Escape") { closeCmdk(); closeTour(); return; }
+      if (document.getElementById("tour-bubble").classList.contains("active")) {
+        if (e.key === "ArrowRight") document.getElementById("tour-next").click();
+        if (e.key === "ArrowLeft") document.getElementById("tour-back").click();
+      }
+    });
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    });
+    document.getElementById("btn-refresh").addEventListener("click", loadDocuments);
+    window.addEventListener("resize", updateSegmentedIndicator);
+
+    (async function init() {
+      renderFaq();
+      updateSegmentedIndicator();
+      await loadHealthAndSchemas();
+      await loadDocuments();
+      if (!localStorage.getItem("docintel_tour_seen")) setTimeout(() => showTourStep(0), 420);
+    })();
+  </script>
+</body>
+</html>

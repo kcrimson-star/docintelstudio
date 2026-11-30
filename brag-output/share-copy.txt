@@ -1,0 +1,1 @@
+Built DocIntel Studio: Docling OCR, LangGraph self-correction, sqlite-vec RAG learning, Contract Diff, and an MCP server—running locally in one command (`python run.py`), with 94.77% golden F1 and 21/21 tests passing.

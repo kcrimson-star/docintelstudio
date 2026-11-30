@@ -1,0 +1,158 @@
+<template>
+  <style>
+    #root {
+      position: absolute; inset: 0; padding: 0;
+      font-family: 'Inter', sans-serif; color: #f4f6fb; background: #07080c; overflow: hidden;
+    }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(to right, rgba(148,163,184,0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148,163,184,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .app-frame { position: absolute; inset: 0; padding: 34px 56px; display: flex; flex-direction: column; gap: 16px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 20px; border-radius: 18px; background: #121520; border: 1px solid rgba(255,255,255,0.14);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark { width: 40px; height: 40px; border-radius: 11px; background: #2563eb; color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+    .seg-nav { display: flex; gap: 6px; padding: 5px; border-radius: 12px; background: #0b0d14; border: 1px solid rgba(255,255,255,0.10); }
+    .seg-btn { padding: 8px 16px; border-radius: 9px; font-size: 15px; font-weight: 600; color: #cbd5e1; }
+    .seg-btn.active { background: #2563eb; color: #fff; }
+    .pill { padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: #0e2920; color: #6ee7b7; border: 1px solid #10b981; }
+
+    .kpis { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 14px; }
+    .kpi { padding: 16px 20px; border-radius: 16px; background: #121520; border: 1px solid rgba(255,255,255,0.12); }
+    .kpi-l { font-size: 14px; color: #cbd5e1; font-weight: 600; }
+    .kpi-v { font-size: 28px; font-weight: 800; color: #fff; margin-top: 4px; }
+
+    .main-grid { display: grid; grid-template-columns: 520px 1fr; gap: 16px; flex: 1; }
+    .card { padding: 24px; border-radius: 18px; background: #121520; border: 1px solid rgba(255,255,255,0.14); position: relative; overflow: hidden; }
+    .drop-zone {
+      position: relative; height: 290px; border-radius: 16px; border: 2px dashed #3b82f6; background: #0d1220;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 14px 0 18px; overflow: hidden;
+    }
+    .file-chip { padding: 12px 20px; border-radius: 12px; background: #1e293b; border: 1px solid #60a5fa; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .scan-beam { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: #60a5fa; box-shadow: 0 0 22px 5px rgba(59,130,246,0.85); }
+    .chk { padding: 12px 16px; border-radius: 12px; background: #0e1e1a; border: 1px solid #10b981; font-size: 15px; font-weight: 600; color: #6ee7b7; margin-bottom: 10px; }
+
+    .wb-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 18px; }
+    .fields-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .f-box { padding: 15px 18px; border-radius: 14px; background: #171b29; border: 1px solid rgba(255,255,255,0.12); }
+    .f-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: #cbd5e1; margin-bottom: 8px; }
+    .bar-t { width: 100%; height: 5px; border-radius: 999px; background: #272d42; margin-bottom: 10px; }
+    .bar-f { height: 100%; background: #10b981; border-radius: 999px; }
+    .f-val { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #fff; }
+    .step-badge {
+      position: absolute; left: 56px; bottom: 24px; padding: 8px 18px; border-radius: 999px;
+      background: #141a2b; border: 1px solid #3b82f6; color: #93c5fd; font-size: 15px; font-weight: 700; z-index: 20;
+    }
+    #s2-cursor {
+      position: absolute; left: 0; top: 0; width: 28px; height: 28px; z-index: 40;
+      pointer-events: none; transform-origin: 5px 3px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.65));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-invoice" data-width="1920" data-height="1080">
+    <div class="grid-bg" data-layout-ignore></div>
+    <div id="s2-scene" class="clip app-frame" data-start="0" data-duration="5.00">
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark">DI</div>
+          <div><div style="font-size:18px;font-weight:700;">DocIntel Studio</div><div style="font-size:14px;color:#93c5fd;">Docling · Instructor · LangGraph · sqlite-vec</div></div>
+        </div>
+        <div class="seg-nav">
+          <div class="seg-btn active" id="s2-tab-wb">Workbench</div>
+          <div class="seg-btn" id="s2-tab-ing">Ingest & Batch</div>
+          <div class="seg-btn">Contract Diff</div>
+          <div class="seg-btn">MCP Tools</div>
+          <div class="seg-btn">Guide & FAQ</div>
+        </div>
+        <span class="pill">● Online</span>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-l">Processed Documents</div><div class="kpi-v" id="s2-kpi-cnt">1</div></div>
+        <div class="kpi"><div class="kpi-l">Extraction Engine</div><div class="kpi-v">auto</div></div>
+        <div class="kpi"><div class="kpi-l">Dynamic Schemas</div><div class="kpi-v">6</div></div>
+        <div class="kpi"><div class="kpi-l">Avg Latency / Page</div><div class="kpi-v">0.42s</div></div>
+      </div>
+
+      <div class="main-grid">
+        <div class="card">
+          <div style="font-size:19px;font-weight:700;">Ingest & Validate</div>
+          <div class="drop-zone">
+            <div class="scan-beam" id="s2-beam"></div>
+            <div class="file-chip" id="s2-file">01_sample_invoice.pdf</div>
+            <div style="font-size:15px;color:#cbd5e1;">Auto-classified: <strong style="color:#93c5fd;">invoice (93%)</strong></div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:14px;">
+            <span id="s2-run-btn" style="padding:10px 22px;border-radius:10px;background:#2563eb;color:#fff;font-size:15px;font-weight:700;">Run Extraction</span>
+          </div>
+          <div class="chk" id="s2-c1">✓ GSTIN Regex Validated (15-char)</div>
+          <div class="chk" id="s2-c2">✓ Total == Line Items + Tax (3,540.00)</div>
+          <div class="chk" id="s2-c3">✓ Date Order Valid (due_date ≥ invoice_date)</div>
+        </div>
+
+        <div class="card">
+          <div class="wb-top">
+            <div>
+              <span style="font-size:24px;font-weight:700;">01_sample_invoice.pdf</span>
+              <span style="padding:5px 12px;border-radius:999px;background:#16223d;color:#93c5fd;font-size:13px;font-weight:700;margin-left:10px;">INVOICE</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:12px;background:#171c2b;border:1px solid rgba(255,255,255,0.14);">
+              <svg width="36" height="36" viewBox="0 0 34 34" style="transform:rotate(-90deg)">
+                <circle cx="17" cy="17" r="14" fill="none" stroke="#2a3147" stroke-width="3.5" />
+                <circle id="s2-ring" cx="17" cy="17" r="14" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="88" />
+              </svg>
+              <span style="font-size:20px;font-weight:800;color:#34d399;">95%</span>
+            </div>
+          </div>
+
+          <div class="fields-grid">
+            <div class="f-box" id="f1"><div class="f-head"><span>invoice_number</span><span style="color:#34d399;">96%</span></div><div class="bar-t"><div class="bar-f" style="width:96%"></div></div><div class="f-val">INV-2026-901</div></div>
+            <div class="f-box" id="f2"><div class="f-head"><span>vendor_name</span><span style="color:#34d399;">95%</span></div><div class="bar-t"><div class="bar-f" style="width:95%"></div></div><div class="f-val">Nexus Cloud Infra Pvt Ltd</div></div>
+            <div class="f-box" id="f3"><div class="f-head"><span>gstin</span><span style="color:#34d399;">97%</span></div><div class="bar-t"><div class="bar-f" style="width:97%"></div></div><div class="f-val">27ABCDE1234F1Z5</div></div>
+            <div class="f-box" id="f4"><div class="f-head"><span>due_date</span><span style="color:#34d399;">94%</span></div><div class="bar-t"><div class="bar-f" style="width:94%"></div></div><div class="f-val">2026-12-15</div></div>
+            <div class="f-box" id="f5"><div class="f-head"><span>line_items</span><span style="color:#34d399;">95%</span></div><div class="bar-t"><div class="bar-f" style="width:95%"></div></div><div class="f-val">GPU Node (2 × 1500)</div></div>
+            <div class="f-box" id="f6"><div class="f-head"><span>total_amount</span><span style="color:#34d399;">98%</span></div><div class="bar-t"><div class="bar-f" style="width:98%"></div></div><div class="f-val">INR 3,540.00</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-badge">02 · Upload & Extract Real Invoice (Docling + Pydantic Validation)</div>
+
+      <svg id="s2-cursor" viewBox="0 0 24 24" data-layout-ignore>
+        <path d="M4 2.5 L4 19.5 L8.6 15.1 L12.1 22 L14.7 20.7 L11.2 13.8 L17.6 13.8 Z"
+              fill="#ffffff" stroke="#0b0c10" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    // Measured exact coordinates for #s2-run-btn at 1920x1080: center (475.7, 618.5) - tip offset (5, 3)
+    const rx = 470;
+    const ry = 615;
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-file", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 0.15);
+    tl.fromTo("#s2-cursor", { x: rx - 140, y: 1120 }, { x: rx, y: ry, duration: 0.65, ease: "power3.out", immediateRender: false }, 0.35);
+    tl.to("#s2-cursor", { scale: 0.82, duration: 0.1, ease: "power2.in" }, 1.05);
+    tl.to("#s2-cursor", { scale: 1, duration: 0.2, ease: "power2.out" }, 1.15);
+    tl.to("#s2-run-btn", { scale: 0.93, duration: 0.1 }, 1.05);
+    tl.to("#s2-run-btn", { scale: 1, duration: 0.2 }, 1.15);
+    tl.fromTo("#s2-beam", { y: 16 }, { y: 270, duration: 0.9, ease: "power2.inOut" }, 1.18);
+    tl.to("#s2-beam", { opacity: 0, duration: 0.2 }, 2.08);
+    ["#f1", "#f2", "#f3", "#f4", "#f5", "#f6"].forEach((s, i) => {
+      tl.fromTo(s, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 1.75 + i * 0.08);
+    });
+    tl.fromTo("#s2-ring", { strokeDashoffset: 88 }, { strokeDashoffset: 4.4, duration: 0.85, ease: "power3.out" }, 1.85);
+    ["#s2-c1", "#s2-c2", "#s2-c3"].forEach((s, i) => {
+      tl.fromTo(s, { x: -18, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 2.35 + i * 0.18);
+    });
+    tl.to("#s2-cursor", { x: 1960, y: 500, duration: 0.55, ease: "power2.in" }, 4.10);
+    window.__timelines["s2-invoice"] = tl;
+  </script>
+</template>

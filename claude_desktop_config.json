@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "doc-intel-agent": {
+      "command": "c:\\Users\\R4ZE\\Documents\\doc-intel\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "app.mcp_server.server"],
+      "cwd": "c:\\Users\\R4ZE\\Documents\\doc-intel"
+    }
+  }
+}

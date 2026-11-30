@@ -1,0 +1,122 @@
+<template>
+  <style>
+    #root {
+      position: absolute; inset: 0; padding: 0;
+      font-family: 'Inter', sans-serif; color: #f4f6fb; background: #07080c; overflow: hidden;
+    }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(to right, rgba(148,163,184,0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148,163,184,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .app-frame { position: absolute; inset: 0; padding: 34px 56px; display: flex; flex-direction: column; gap: 16px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 20px; border-radius: 18px; background: #121520; border: 1px solid rgba(255,255,255,0.14);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark { width: 40px; height: 40px; border-radius: 11px; background: #2563eb; color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+    .seg-nav { display: flex; gap: 6px; padding: 5px; border-radius: 12px; background: #0b0d14; border: 1px solid rgba(255,255,255,0.10); }
+    .seg-btn { padding: 8px 16px; border-radius: 9px; font-size: 15px; font-weight: 600; color: #cbd5e1; }
+    .seg-btn.active { background: #2563eb; color: #fff; }
+    .pill { padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: #0e2920; color: #6ee7b7; border: 1px solid #10b981; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; }
+    .card { padding: 26px; border-radius: 18px; background: #121520; border: 1px solid rgba(255,255,255,0.14); }
+    .diff-c { padding: 16px 18px; border-radius: 14px; background: #171b29; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 12px; }
+    .mcp-tools { display: flex; gap: 10px; margin-bottom: 14px; align-items: center; }
+    .mcp-pill { padding: 8px 14px; border-radius: 10px; background: #16223d; border: 1px solid #3b82f6; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: #93c5fd; }
+    .mcp-run { padding: 9px 18px; border-radius: 10px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 700; margin-left: auto; }
+    .json-box {
+      padding: 18px; border-radius: 14px; background: #0b0d14; border: 1px solid rgba(255,255,255,0.14);
+      font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.5; color: #a7f3d0; white-space: pre-wrap;
+    }
+    .step-badge {
+      position: absolute; left: 56px; bottom: 24px; padding: 8px 18px; border-radius: 999px;
+      background: #1d1a38; border: 1px solid #818cf8; color: #c7d2fe; font-size: 15px; font-weight: 700; z-index: 20;
+    }
+    #s5-cursor {
+      position: absolute; left: 0; top: 0; width: 28px; height: 28px; z-index: 40;
+      pointer-events: none; transform-origin: 5px 3px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.65));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5-diff-mcp" data-width="1920" data-height="1080">
+    <div class="grid-bg" data-layout-ignore></div>
+    <div id="s5-scene" class="clip app-frame" data-start="0" data-duration="5.50">
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark">DI</div>
+          <div><div style="font-size:18px;font-weight:700;">DocIntel Studio</div><div style="font-size:14px;color:#93c5fd;">Contract Diff & Built-in MCP</div></div>
+        </div>
+        <div class="seg-nav">
+          <div class="seg-btn">Workbench</div>
+          <div class="seg-btn">Ingest & Batch</div>
+          <div class="seg-btn active" id="s5-tab-diff">Contract Diff</div>
+          <div class="seg-btn" id="s5-tab-mcp">MCP Tools</div>
+          <div class="seg-btn">Guide & FAQ</div>
+        </div>
+        <span class="pill">● Online</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div style="font-size:21px;font-weight:700;margin-bottom:16px;">03_contract_v1.pdf ↔ 04_contract_v2.pdf</div>
+          <div class="diff-c" id="d1"><div style="color:#fde68a;font-size:13px;font-weight:800;">MODIFIED · Clause 1 · Payment Terms</div><div style="font-size:18px;font-weight:700;margin:4px 0;">Net 30 days → Net 45 days</div><div style="font-size:15px;color:#cbd5e1;">Structured diff via /compare_contracts</div></div>
+          <div class="diff-c" id="d2"><div style="color:#fca5a5;font-size:13px;font-weight:800;">REMOVED · Clause 2 · Confidentiality</div><div style="font-size:18px;font-weight:700;margin:4px 0;">2-year obligation removed</div><div style="font-size:15px;color:#cbd5e1;">Flagged automatically on clause alignment</div></div>
+          <div class="diff-c" id="d3"><div style="color:#6ee7b7;font-size:13px;font-weight:800;">ADDED · Clause 3 · Liability Cap</div><div style="font-size:18px;font-weight:700;margin:4px 0;">Capped at 12 months fees (Medium Risk)</div><div style="font-size:15px;color:#cbd5e1;">Risk classification assigned per clause</div></div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:21px;font-weight:700;margin-bottom:14px;">Built-in MCP Playground (No Claude Desktop Needed)</div>
+          <div class="mcp-tools">
+            <span class="mcp-pill">classify_document</span>
+            <span class="mcp-pill">extract_fields</span>
+            <span class="mcp-pill">list_schemas</span>
+            <span class="mcp-run" id="s5-mcp-run">Invoke MCP Tool</span>
+          </div>
+          <div class="json-box" id="s5-json">{
+  "tool": "extract_fields",
+  "doc_type": "invoice",
+  "confidence": 0.96,
+  "validation_errors": [],
+  "extracted_data": {
+    "invoice_number": "INV-2026-901",
+    "total_amount": 3540.0
+  }
+}</div>
+        </div>
+      </div>
+
+      <div class="step-badge">05 · Contract Clause Diff + Built-in MCP Playground</div>
+
+      <svg id="s5-cursor" viewBox="0 0 24 24" data-layout-ignore>
+        <path d="M4 2.5 L4 19.5 L8.6 15.1 L12.1 22 L14.7 20.7 L11.2 13.8 L17.6 13.8 Z"
+              fill="#ffffff" stroke="#0b0c10" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    // Measured exact coordinates for #s5-mcp-run at 1920x1080: center (1763.3, 203.5) - tip offset (5, 3)
+    const mx = 1758;
+    const my = 200;
+
+    const tl = gsap.timeline({ paused: true });
+    ["#d1", "#d2", "#d3"].forEach((s, i) => {
+      tl.fromTo(s, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.25 + i * 0.22);
+    });
+    tl.fromTo("#s5-cursor", { x: mx - 160, y: 1120 }, { x: mx, y: my, duration: 0.7, ease: "power3.out", immediateRender: false }, 1.10);
+    tl.to("#s5-cursor", { scale: 0.82, duration: 0.1, ease: "power2.in" }, 1.95);
+    tl.to("#s5-cursor", { scale: 1, duration: 0.2, ease: "power2.out" }, 2.05);
+    tl.to("#s5-mcp-run", { scale: 0.93, duration: 0.1 }, 1.95);
+    tl.to("#s5-mcp-run", { scale: 1, duration: 0.2 }, 2.05);
+    tl.to("#s5-tab-diff", { backgroundColor: "transparent", color: "#cbd5e1", duration: 0.2 }, 1.95);
+    tl.to("#s5-tab-mcp", { backgroundColor: "#2563eb", color: "#ffffff", duration: 0.2 }, 1.95);
+    tl.fromTo("#s5-json", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 2.10);
+    tl.to("#s5-cursor", { x: 1960, y: 360, duration: 0.5, ease: "power2.in" }, 4.65);
+    window.__timelines["s5-diff-mcp"] = tl;
+  </script>
+</template>

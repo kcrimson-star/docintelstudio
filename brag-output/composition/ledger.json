@@ -1,0 +1,40 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "tour->invoice",
+      "cut": 4.50,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#s1-tour", "axis": "x", "dir": -1, "dur": 0.25 },
+      "entry": { "selector": "#s2-invoice", "axis": "x", "dir": -1, "dur": 0.32, "travel": 6 }
+    },
+    {
+      "id": "invoice->hitl",
+      "cut": 9.50,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#s2-invoice", "axis": "x", "dir": -1, "dur": 0.25 },
+      "entry": { "selector": "#s3-hitl", "axis": "x", "dir": -1, "dur": 0.32, "travel": 6 }
+    },
+    {
+      "id": "hitl->guardrails",
+      "cut": 14.00,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#s3-hitl", "axis": "x", "dir": -1, "dur": 0.25 },
+      "entry": { "selector": "#s4-guardrails", "axis": "x", "dir": -1, "dur": 0.32, "travel": 6 }
+    },
+    {
+      "id": "guardrails->diff-mcp",
+      "cut": 18.50,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#s4-guardrails", "axis": "x", "dir": -1, "dur": 0.25 },
+      "entry": { "selector": "#s5-diff-mcp", "axis": "x", "dir": -1, "dur": 0.32, "travel": 6 }
+    },
+    {
+      "id": "diff-mcp->metrics",
+      "cut": 24.00,
+      "technique": "inverse zoom-through",
+      "exit": { "selector": "#s5-diff-mcp", "axis": "z", "dir": -1, "dur": 0.22 },
+      "entry": { "selector": "#s6-metrics", "axis": "z", "dir": -1, "dur": 0.42, "scanRoot": "#s6-metrics" }
+    }
+  ]
+}

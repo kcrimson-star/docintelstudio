@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root {
+      position: absolute; inset: 0; padding: 34px 56px;
+      font-family: 'Inter', sans-serif; color: #f4f6fb; background: #07080c; overflow: hidden;
+    }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(to right, rgba(148,163,184,0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148,163,184,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .app-frame { position: relative; display: flex; flex-direction: column; gap: 16px; height: 100%; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 20px; border-radius: 18px; background: #121520; border: 1px solid rgba(255,255,255,0.14);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark { width: 40px; height: 40px; border-radius: 11px; background: #2563eb; color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+    .seg-nav { display: flex; gap: 6px; padding: 5px; border-radius: 12px; background: #0b0d14; border: 1px solid rgba(255,255,255,0.10); }
+    .seg-btn { padding: 8px 16px; border-radius: 9px; font-size: 15px; font-weight: 600; color: #cbd5e1; }
+    .seg-btn.active { background: #2563eb; color: #fff; }
+    .pill { padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: #0e2920; color: #6ee7b7; border: 1px solid #10b981; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; }
+    .card { padding: 26px; border-radius: 18px; background: #121520; border: 1px solid rgba(255,255,255,0.14); }
+    .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .row { padding: 18px 20px; border-radius: 14px; background: #171b29; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 14px; }
+    .row-err { padding: 20px; border-radius: 14px; background: #231115; border: 2px solid #ef4444; margin-bottom: 16px; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #fff; }
+    .sub { font-size: 15px; color: #cbd5e1; margin-top: 6px; }
+    .step-badge {
+      position: absolute; left: 56px; bottom: 24px; padding: 8px 18px; border-radius: 999px;
+      background: #2b1d0d; border: 1px solid #f59e0b; color: #fde68a; font-size: 15px; font-weight: 700; z-index: 20;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-guardrails" data-width="1920" data-height="1080">
+    <div class="grid-bg" data-layout-ignore></div>
+    <div id="s4-scene" class="clip app-frame" data-start="0" data-duration="4.50">
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark">DI</div>
+          <div><div style="font-size:18px;font-weight:700;">DocIntel Studio</div><div style="font-size:14px;color:#93c5fd;">OCR + Safety Guardrails</div></div>
+        </div>
+        <div class="seg-nav">
+          <div class="seg-btn">Workbench</div>
+          <div class="seg-btn active">Ingest & Batch</div>
+          <div class="seg-btn">Contract Diff</div>
+          <div class="seg-btn">MCP Tools</div>
+          <div class="seg-btn">Guide & FAQ</div>
+        </div>
+        <span class="pill">● Online</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="head">
+            <span style="font-size:22px;font-weight:700;">02_sample_scanned_invoice.png</span>
+            <span style="padding:5px 12px;border-radius:999px;background:#0e2920;color:#6ee7b7;font-size:13px;font-weight:700;">OCR · 94% CONF</span>
+          </div>
+          <div class="row" id="s4-r1"><div class="mono">INV-SCAN-302 · Stellar Robotics</div><div class="sub">Laplacian Sharpness: 1,851.3 (Pass &gt; 15.0)</div></div>
+          <div class="row" id="s4-r2"><div class="mono">GSTIN: 29FGHIJ5678K1Z2</div><div class="sub">Extracted via Docling + RapidOCR fallback</div></div>
+          <div class="row" id="s4-r3"><div class="mono">Total Amount: INR 2,360.00</div><div class="sub">Subtotal 2,000.00 + Tax 360.00 verified</div></div>
+        </div>
+
+        <div class="card">
+          <div class="head">
+            <span style="font-size:22px;font-weight:700;">Negative Safety Guardrails</span>
+            <span style="padding:5px 12px;border-radius:999px;background:#2d1216;color:#fca5a5;font-size:13px;font-weight:700;">ZERO CRASHES</span>
+          </div>
+          <div class="row-err" id="s4-e1"><div class="mono" style="color:#fca5a5;">05_negative_encrypted.pdf → HTTP 422</div><div class="sub">Rejected cleanly: PDF is password-protected</div></div>
+          <div class="row-err" id="s4-e2"><div class="mono" style="color:#fca5a5;">06_negative_blurry_scan.png → HTTP 422</div><div class="sub">Rejected cleanly: Sharpness 0.17 &lt; 15.0 threshold</div></div>
+          <div class="row" id="s4-e3"><div class="mono" style="color:#93c5fd;">&gt;100 Pages & Wrong Extensions → HTTP 400 / 422</div><div class="sub">100-page PDFs process cleanly; 101+ pages blocked safely</div></div>
+        </div>
+      </div>
+
+      <div class="step-badge">04 · Scanned Image OCR + Negative Safety Guardrails</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    ["#s4-r1", "#s4-r2", "#s4-r3"].forEach((s, i) => {
+      tl.fromTo(s, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.25 + i * 0.15);
+    });
+    ["#s4-e1", "#s4-e2", "#s4-e3"].forEach((s, i) => {
+      tl.fromTo(s, { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.85 + i * 0.25);
+    });
+    window.__timelines["s4-guardrails"] = tl;
+  </script>
+</template>

@@ -1,0 +1,157 @@
+<template>
+  <style>
+    #root {
+      position: absolute; inset: 0; padding: 0;
+      font-family: 'Inter', sans-serif; color: #f4f6fb; background: #07080c; overflow: hidden;
+    }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(to right, rgba(148,163,184,0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148,163,184,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .app-frame { position: absolute; inset: 0; padding: 34px 56px; display: flex; flex-direction: column; gap: 16px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 20px; border-radius: 18px; background: #121520;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark {
+      width: 40px; height: 40px; border-radius: 11px; background: #2563eb; color: #fff;
+      font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center;
+    }
+    .b-title { font-size: 18px; font-weight: 700; color: #fff; }
+    .b-sub { font-size: 14px; color: #93c5fd; }
+    .seg-nav { display: flex; gap: 6px; padding: 5px; border-radius: 12px; background: #0b0d14; border: 1px solid rgba(255,255,255,0.10); }
+    .seg-btn { padding: 8px 16px; border-radius: 9px; font-size: 15px; font-weight: 600; color: #cbd5e1; }
+    .seg-btn.active { background: #2563eb; color: #fff; }
+    .top-right { display: flex; gap: 10px; align-items: center; }
+    .pill { padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: #0e2920; color: #6ee7b7; border: 1px solid #10b981; }
+    .btn-sm { padding: 7px 14px; border-radius: 9px; font-size: 14px; font-weight: 600; background: #191e2e; color: #f4f6fb; border: 1px solid rgba(255,255,255,0.14); }
+
+    .kpis { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 14px; }
+    .kpi { padding: 16px 20px; border-radius: 16px; background: #121520; border: 1px solid rgba(255,255,255,0.12); }
+    .kpi-l { font-size: 14px; color: #cbd5e1; font-weight: 600; }
+    .kpi-v { font-size: 28px; font-weight: 800; color: #fff; margin-top: 4px; }
+    .kpi-s { font-size: 13px; color: #93c5fd; margin-top: 2px; }
+
+    .rail { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .st { padding: 14px 16px; border-radius: 14px; background: #121520; border: 1px solid rgba(255,255,255,0.12); }
+    .st.on { border: 2px solid #3b82f6; background: #151d33; }
+    .st-t { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #93c5fd; }
+    .st-n { font-size: 17px; font-weight: 700; color: #fff; margin-top: 3px; }
+    .st-d { font-size: 13px; color: #cbd5e1; margin-top: 2px; }
+
+    .wb { display: grid; grid-template-columns: 360px 1fr; gap: 16px; flex: 1; }
+    .card { padding: 22px; border-radius: 18px; background: #121520; border: 1px solid rgba(255,255,255,0.14); position: relative; }
+    .q-empty { padding: 24px; border-radius: 12px; background: #0d1018; border: 1px dashed rgba(255,255,255,0.16); color: #cbd5e1; font-size: 15px; margin-top: 12px; }
+    .ws-ready { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; gap: 12px; }
+
+    .tour-bubble {
+      position: absolute; left: 60px; bottom: 72px; width: 460px; padding: 22px 24px;
+      border-radius: 18px; background: #161b29; border: 2px solid #3b82f6;
+      box-shadow: 0 24px 54px rgba(0,0,0,0.8); z-index: 15;
+    }
+    .step-badge {
+      position: absolute; left: 56px; bottom: 24px; padding: 8px 18px; border-radius: 999px;
+      background: #141a2b; border: 1px solid #3b82f6; color: #93c5fd; font-size: 15px; font-weight: 700; z-index: 20;
+    }
+    #s1-cursor {
+      position: absolute; left: 0; top: 0; width: 28px; height: 28px; z-index: 40;
+      pointer-events: none; transform-origin: 5px 3px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.65));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1-tour" data-width="1920" data-height="1080">
+    <div class="grid-bg" data-layout-ignore></div>
+    <div id="s1-scene" class="clip app-frame" data-start="0" data-duration="4.50">
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark">DI</div>
+          <div><div class="b-title">DocIntel Studio</div><div class="b-sub">Docling · Instructor · LangGraph · sqlite-vec</div></div>
+        </div>
+        <div class="seg-nav">
+          <div class="seg-btn active">Workbench</div>
+          <div class="seg-btn">Ingest & Batch</div>
+          <div class="seg-btn">Contract Diff</div>
+          <div class="seg-btn">MCP Tools</div>
+          <div class="seg-btn">Guide & FAQ</div>
+        </div>
+        <div class="top-right">
+          <span class="btn-sm">Ctrl K</span>
+          <span class="pill">● Online</span>
+          <span class="btn-sm">Tutorial</span>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-l">Processed Documents</div><div class="kpi-v">0</div><div class="kpi-s">Synced with SQLite + sqlite-vec</div></div>
+        <div class="kpi"><div class="kpi-l">Extraction Engine</div><div class="kpi-v">auto</div><div class="kpi-s">Docling + RapidOCR active</div></div>
+        <div class="kpi"><div class="kpi-l">Dynamic Schemas</div><div class="kpi-v">6</div><div class="kpi-s">Invoice · PO · Contract · KYC · Bank · Loan</div></div>
+        <div class="kpi"><div class="kpi-l">Avg Latency / Page</div><div class="kpi-v">0.00s</div><div class="kpi-s">Measured end-to-end</div></div>
+      </div>
+
+      <div class="rail">
+        <div class="st" id="st-1"><div class="st-t">M1 · PARSE</div><div class="st-n">Docling OCR</div><div class="st-d">Tables + Guardrails</div></div>
+        <div class="st" id="st-2"><div class="st-t">M2 · CLASSIFY</div><div class="st-n">Auto-Route</div><div class="st-d">Confidence Score</div></div>
+        <div class="st" id="st-3"><div class="st-t">M4 · RAG</div><div class="st-n">sqlite-vec</div><div class="st-d">Field Guide + Examples</div></div>
+        <div class="st" id="st-4"><div class="st-t">M3 · EXTRACT</div><div class="st-n">Instructor</div><div class="st-d">Strict Pydantic</div></div>
+        <div class="st" id="st-5"><div class="st-t">M3 · VALIDATE</div><div class="st-n">Retry Loop</div><div class="st-d">GSTIN · Totals · Dates</div></div>
+        <div class="st on" id="st-6"><div class="st-t">M6 · HITL</div><div class="st-n">Review UI</div><div class="st-d">Edit · Approve · Learn</div></div>
+      </div>
+
+      <div class="wb">
+        <div class="card">
+          <div style="font-size:19px;font-weight:700;">Document Queue</div>
+          <div class="q-empty">Ready for PDF, scanned PNG/JPG, or DOCX upload.</div>
+        </div>
+        <div class="card">
+          <div class="ws-ready">
+            <div style="font-size:28px;font-weight:800;">Workspace Ready</div>
+            <div style="font-size:18px;color:#cbd5e1;max-width:560px;">Ingest documents, review per-field confidence scores, compare contracts, or invoke MCP tools directly.</div>
+            <div style="padding:12px 24px;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;font-size:16px;">Ingest First Document</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-bubble" id="s1-bubble">
+        <div style="font-size:13px;font-weight:700;color:#93c5fd;text-transform:uppercase;letter-spacing:0.06em;">Step 1 of 6 · Guided Tour</div>
+        <div style="font-size:21px;font-weight:700;margin:4px 0 8px;">Welcome to DocIntel Studio</div>
+        <div style="font-size:15px;color:#cbd5e1;line-height:1.45;margin-bottom:16px;">Interactive spotlight bubbles walk evaluators through every stage of the LangGraph pipeline.</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:15px;color:#cbd5e1;font-weight:600;" id="s1-skip-btn">Skip Tutorial</span>
+          <span style="padding:9px 20px;border-radius:10px;background:#2563eb;color:#fff;font-size:15px;font-weight:700;" id="s1-next-btn">Next →</span>
+        </div>
+      </div>
+
+      <div class="step-badge">01 · Guided Tour & 6-Stage LangGraph Architecture</div>
+
+      <svg id="s1-cursor" viewBox="0 0 24 24" data-layout-ignore>
+        <path d="M4 2.5 L4 19.5 L8.6 15.1 L12.1 22 L14.7 20.7 L11.2 13.8 L17.6 13.8 Z"
+              fill="#ffffff" stroke="#0b0c10" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    // Measured exact coordinates for #s1-next-btn at 1920x1080: center (448, 966.5) - tip offset (5, 3)
+    const tx = 443;
+    const ty = 963;
+
+    const tl = gsap.timeline({ paused: true });
+    ["#st-1", "#st-2", "#st-3", "#st-4", "#st-5", "#st-6"].forEach((s, i) => {
+      tl.fromTo(s, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.2 + i * 0.08);
+    });
+    tl.fromTo("#s1-bubble", { y: 20, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)" }, 0.85);
+    tl.fromTo("#s1-cursor", { x: tx - 60, y: 1120 }, { x: tx, y: ty, duration: 0.72, ease: "power3.out", immediateRender: false }, 1.45);
+    tl.to("#s1-cursor", { scale: 0.82, duration: 0.1, ease: "power2.in" }, 2.45);
+    tl.to("#s1-cursor", { scale: 1, duration: 0.2, ease: "power2.out" }, 2.55);
+    tl.to("#s1-next-btn", { scale: 0.92, backgroundColor: "#1d4ed8", duration: 0.1 }, 2.45);
+    tl.to("#s1-next-btn", { scale: 1, backgroundColor: "#2563eb", duration: 0.2 }, 2.55);
+    tl.to("#s1-bubble", { opacity: 0, y: 12, duration: 0.28, ease: "power2.in" }, 3.15);
+    tl.to("#s1-cursor", { x: 1960, y: 360, duration: 0.55, ease: "power2.in" }, 3.70);
+    window.__timelines["s1-tour"] = tl;
+  </script>
+</template>

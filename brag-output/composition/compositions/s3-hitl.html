@@ -1,0 +1,146 @@
+<template>
+  <style>
+    #root {
+      position: absolute; inset: 0; padding: 0;
+      font-family: 'Inter', sans-serif; color: #f4f6fb; background: #07080c; overflow: hidden;
+    }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(to right, rgba(148,163,184,0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148,163,184,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .app-frame { position: absolute; inset: 0; padding: 34px 56px; display: flex; flex-direction: column; gap: 16px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 20px; border-radius: 18px; background: #121520; border: 1px solid rgba(255,255,255,0.14);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark { width: 40px; height: 40px; border-radius: 11px; background: #2563eb; color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+    .seg-nav { display: flex; gap: 6px; padding: 5px; border-radius: 12px; background: #0b0d14; border: 1px solid rgba(255,255,255,0.10); }
+    .seg-btn { padding: 8px 16px; border-radius: 9px; font-size: 15px; font-weight: 600; color: #cbd5e1; }
+    .seg-btn.active { background: #2563eb; color: #fff; }
+    .pill { padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: #0e2920; color: #6ee7b7; border: 1px solid #10b981; }
+
+    .kpis { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 14px; }
+    .kpi { padding: 16px 20px; border-radius: 16px; background: #121520; border: 1px solid rgba(255,255,255,0.12); }
+    .kpi-l { font-size: 14px; color: #cbd5e1; font-weight: 600; display: flex; justify-content: space-between; }
+    .kpi-v { font-size: 28px; font-weight: 800; color: #fff; margin-top: 4px; }
+
+    .wb { display: grid; grid-template-columns: 360px 1fr; gap: 16px; flex: 1; }
+    .card { padding: 24px; border-radius: 18px; background: #121520; border: 1px solid rgba(255,255,255,0.14); position: relative; }
+    .q-item { padding: 14px 16px; border-radius: 12px; background: #16223d; border: 1px solid #3b82f6; margin-top: 14px; }
+    .wb-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 20px; }
+    .act-btn { padding: 10px 18px; border-radius: 10px; background: #191e2e; border: 1px solid rgba(255,255,255,0.16); font-size: 15px; font-weight: 600; color: #fff; }
+    .btn-app { padding: 11px 22px; border-radius: 10px; background: #059669; color: #fff; font-size: 15px; font-weight: 800; }
+
+    .edit-card { padding: 20px 22px; border-radius: 16px; background: #171b29; border: 2px solid #f59e0b; margin-bottom: 18px; }
+    .rag-panel { padding: 22px; border-radius: 16px; background: #171b29; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 16px; }
+    .toast { padding: 16px 20px; border-radius: 14px; background: #0e2920; border: 1px solid #10b981; font-size: 16px; font-weight: 600; color: #6ee7b7; }
+    .step-badge {
+      position: absolute; left: 56px; bottom: 24px; padding: 8px 18px; border-radius: 999px;
+      background: #0e2920; border: 1px solid #10b981; color: #6ee7b7; font-size: 15px; font-weight: 700; z-index: 20;
+    }
+    #s3-cursor {
+      position: absolute; left: 0; top: 0; width: 28px; height: 28px; z-index: 40;
+      pointer-events: none; transform-origin: 5px 3px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.65));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3-hitl" data-width="1920" data-height="1080">
+    <div class="grid-bg" data-layout-ignore></div>
+    <div id="s3-scene" class="clip app-frame" data-start="0" data-duration="4.50">
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark">DI</div>
+          <div><div style="font-size:18px;font-weight:700;">DocIntel Studio</div><div style="font-size:14px;color:#93c5fd;">Docling · Instructor · LangGraph · sqlite-vec</div></div>
+        </div>
+        <div class="seg-nav">
+          <div class="seg-btn active">Workbench</div>
+          <div class="seg-btn">Ingest & Batch</div>
+          <div class="seg-btn">Contract Diff</div>
+          <div class="seg-btn">MCP Tools</div>
+          <div class="seg-btn">Guide & FAQ</div>
+        </div>
+        <span class="pill">● Online</span>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-l"><span>Processed Documents</span><span id="s3-app-badge" style="color:#6ee7b7;">0 → 1 Approved</span></div>
+          <div class="kpi-v">1</div>
+        </div>
+        <div class="kpi"><div class="kpi-l">Extraction Engine</div><div class="kpi-v">auto</div></div>
+        <div class="kpi"><div class="kpi-l">Dynamic Schemas</div><div class="kpi-v">6</div></div>
+        <div class="kpi"><div class="kpi-l">Avg Latency / Page</div><div class="kpi-v">0.42s</div></div>
+      </div>
+
+      <div class="wb">
+        <div class="card">
+          <div style="font-size:19px;font-weight:700;">Document Queue</div>
+          <div class="q-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:16px;">01_sample_invoice.pdf</strong>
+              <span style="padding:3px 9px;border-radius:999px;background:#0e2920;color:#6ee7b7;font-size:12px;font-weight:700;">APPROVED</span>
+            </div>
+            <div style="font-size:14px;color:#cbd5e1;margin-top:6px;">invoice · 95% · 0.42s/pg</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="wb-top">
+            <div style="font-size:24px;font-weight:700;">01_sample_invoice.pdf · HITL Review</div>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <span class="act-btn" id="s3-e1">JSON</span>
+              <span class="act-btn" id="s3-e2">CSV</span>
+              <span class="act-btn" id="s3-e3">Excel</span>
+              <span class="act-btn" id="s3-e4">Push ERP</span>
+              <span class="btn-app" id="s3-btn-approve">Approve & Teach M4</span>
+            </div>
+          </div>
+
+          <div class="edit-card" id="s3-edit">
+            <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:600;color:#fde68a;margin-bottom:8px;">
+              <span>vendor_name (Human Edited)</span>
+              <span>74% → 99%</span>
+            </div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;padding:12px 16px;border-radius:10px;background:#0b0d14;">Nexus Cloud Infrastructure Ltd</div>
+          </div>
+
+          <div class="rag-panel">
+            <div style="font-size:15px;color:#cbd5e1;font-weight:600;">M4 Vector Example Store (sqlite-vec)</div>
+            <div style="font-size:36px;font-weight:800;color:#34d399;margin:6px 0;">0 → 1 Few-Shot Example Stored</div>
+            <div style="font-size:15px;color:#cbd5e1;">Approved (raw_text, corrected_json) pair is retrieved automatically for future invoices.</div>
+          </div>
+
+          <div class="toast" id="s3-toast">✓ Approved & Synced (sync-a451e9) to Google Sheets + sqlite-vec</div>
+        </div>
+      </div>
+
+      <div class="step-badge">03 · Human-in-the-Loop Approval, M4 Learning & Export</div>
+
+      <svg id="s3-cursor" viewBox="0 0 24 24" data-layout-ignore>
+        <path d="M4 2.5 L4 19.5 L8.6 15.1 L12.1 22 L14.7 20.7 L11.2 13.8 L17.6 13.8 Z"
+              fill="#ffffff" stroke="#0b0c10" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    // Measured exact coordinates for #s3-btn-approve at 1920x1080: center (1732.3, 278) - tip offset (5, 3)
+    const ax = 1727;
+    const ay = 275;
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-cursor", { x: ax - 180, y: 1120 }, { x: ax, y: ay, duration: 0.72, ease: "power3.out", immediateRender: false }, 0.30);
+    tl.to("#s3-cursor", { scale: 0.82, duration: 0.1, ease: "power2.in" }, 1.25);
+    tl.to("#s3-cursor", { scale: 1, duration: 0.2, ease: "power2.out" }, 1.35);
+    tl.to("#s3-btn-approve", { scale: 0.93, duration: 0.1 }, 1.25);
+    tl.to("#s3-btn-approve", { scale: 1, backgroundColor: "#10b981", duration: 0.2 }, 1.35);
+    tl.to("#s3-edit", { borderColor: "#10b981", duration: 0.25 }, 1.35);
+    tl.fromTo("#s3-toast", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 1.45);
+    tl.to("#s3-cursor", { x: 1960, y: 380, duration: 0.55, ease: "power2.in" }, 3.55);
+    window.__timelines["s3-hitl"] = tl;
+  </script>
+</template>
