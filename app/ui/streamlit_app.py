@@ -122,6 +122,12 @@ def main() -> None:
     with st.sidebar:
         st.subheader("System Status")
         st.write(f"Backend mode: **{'FastAPI (' + API_URL + ')' if use_api else 'Direct Local DB'}**")
+        from app.llm.client import LLMClientManager
+        _llm = LLMClientManager()
+        _provider = _llm.resolve_provider()
+        _provider_label = "LangGraph · Local Fallback" if _provider == "heuristic" else f"LangGraph · {_provider.capitalize()}"
+        st.write(f"Agent engine: **{_provider_label}**")
+        st.write(f"Active model: `{_llm.active_model()}`")
         st.write("Registered Schemas:")
         for t in schema_registry.list_types():
             st.markdown(f"- `{t}`")

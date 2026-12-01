@@ -61,10 +61,81 @@ class MCPCallRequest(BaseModel):
     arguments: Dict[str, Any] = Field(default_factory=dict)
 
 
+class LLMSettingsRequest(BaseModel):
+    """Runtime update payload for LLM provider selection and API credentials."""
+
+    provider: Optional[str] = Field(
+        default=None,
+        description="'auto', 'anthropic', 'openai', 'ollama', or 'heuristic'",
+    )
+    anthropic_api_key: Optional[str] = None
+    anthropic_model: Optional[str] = None
+    clear_anthropic_key: bool = False
+    openai_api_key: Optional[str] = None
+    openai_model: Optional[str] = None
+    clear_openai_key: bool = False
+    ollama_base_url: Optional[str] = None
+    ollama_model: Optional[str] = None
+
+
+_VALID_PROVIDERS = {"auto", "anthropic", "openai", "ollama", "heuristic"}
+
+
+def _mask_secret(value: Optional[str]) -> Optional[str]:
+    if not value:
+        return None
+    if len(value) <= 8:
+        return "****"
+    return f"{value[:4]}...{value[-4:]}"
+
+
+def _upsert_env_file(env_path: Path, updates: Dict[str, str]) -> None:
+    """Safely update or insert key-value entries in a .env file while keeping comments intact."""
+    clean_updates = {
+        k: v.replace("\r", "").replace("\n", "").strip()
+        for k, v in updates.items()
+    }
+    lines: List[str] = []
+    seen: set[str] = set()
+    if env_path.exists():
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            stripped = raw_line.strip()
+            if stripped and not stripped.startswith("#") and "=" in stripped:
+                key = stripped.split("=", 1)[0].strip()
+                if key in clean_updates:
+                    lines.append(f"{key}={clean_updates[key]}")
+                    seen.add(key)
+                    continue
+            lines.append(raw_line)
+    for key, val in clean_updates.items():
+        if key not in seen:
+            lines.append(f"{key}={val}")
+    env_path.parent.mkdir(parents=True, exist_ok=True)
+    env_path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+
+
+def _build_llm_status(llm_manager: Any) -> Dict[str, Any]:
+    return {
+        "active_provider": llm_manager.resolve_provider(),
+        "active_model": llm_manager.active_model(),
+        "configured_provider": settings.doc_intel_llm_provider,
+        "agent_architecture": "LangGraph StateGraph (classify -> retrieve_context -> extract -> validate -> confidence)",
+        "has_anthropic_key": bool(settings.anthropic_api_key),
+        "anthropic_key_preview": _mask_secret(settings.anthropic_api_key),
+        "anthropic_model": settings.anthropic_model,
+        "has_openai_key": bool(settings.openai_api_key),
+        "openai_key_preview": _mask_secret(settings.openai_api_key),
+        "openai_model": settings.openai_model,
+        "ollama_base_url": settings.ollama_base_url,
+        "ollama_model": settings.ollama_model,
+    }
+
+
 def create_app(
     repo: Optional[DocumentRepository] = None,
     vector_store: Optional[VectorExampleStore] = None,
     pipeline: Optional[DocumentIntelligencePipeline] = None,
+    env_path: Optional[Path] = None,
 ) -> FastAPI:
     """Create and configure the FastAPI application with injectable dependencies for testing."""
     app = FastAPI(
@@ -80,6 +151,7 @@ def create_app(
     app.state.repo = doc_repo
     app.state.rag_store = rag_store
     app.state.pipeline = agent_pipeline
+    resolved_env_path = env_path or Path(".env")
 
     web_index = Path(__file__).resolve().parents[1] / "web" / "index.html"
 
@@ -126,7 +198,61 @@ def create_app(
             "status": "ok",
             "registered_schemas": schema_registry.list_types(),
             "llm_provider": agent_pipeline.llm_manager.resolve_provider(),
+            "active_model": agent_pipeline.llm_manager.active_model(),
+            "agent_architecture": "LangGraph StateGraph",
         }
+
+    @app.get("/settings/llm")
+    def get_llm_settings() -> Dict[str, Any]:
+        return _build_llm_status(agent_pipeline.llm_manager)
+
+    @app.post("/settings/llm")
+    def update_llm_settings(req: LLMSettingsRequest) -> Dict[str, Any]:
+        env_updates: Dict[str, str] = {}
+        if req.provider is not None:
+            normalized_provider = req.provider.strip().lower()
+            if normalized_provider not in _VALID_PROVIDERS:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Invalid provider '{req.provider}'. Choose from {sorted(_VALID_PROVIDERS)}.",
+                )
+            settings.doc_intel_llm_provider = normalized_provider
+            env_updates["DOC_INTEL_LLM_PROVIDER"] = normalized_provider
+
+        if req.clear_anthropic_key:
+            settings.anthropic_api_key = ""
+            env_updates["ANTHROPIC_API_KEY"] = ""
+        elif req.anthropic_api_key is not None and req.anthropic_api_key.strip():
+            settings.anthropic_api_key = req.anthropic_api_key.strip()
+            env_updates["ANTHROPIC_API_KEY"] = settings.anthropic_api_key
+
+        if req.anthropic_model is not None and req.anthropic_model.strip():
+            settings.anthropic_model = req.anthropic_model.strip()
+            env_updates["ANTHROPIC_MODEL"] = settings.anthropic_model
+
+        if req.clear_openai_key:
+            settings.openai_api_key = ""
+            env_updates["OPENAI_API_KEY"] = ""
+        elif req.openai_api_key is not None and req.openai_api_key.strip():
+            settings.openai_api_key = req.openai_api_key.strip()
+            env_updates["OPENAI_API_KEY"] = settings.openai_api_key
+
+        if req.openai_model is not None and req.openai_model.strip():
+            settings.openai_model = req.openai_model.strip()
+            env_updates["OPENAI_MODEL"] = settings.openai_model
+
+        if req.ollama_base_url is not None and req.ollama_base_url.strip():
+            settings.ollama_base_url = req.ollama_base_url.strip()
+            env_updates["OLLAMA_BASE_URL"] = settings.ollama_base_url
+
+        if req.ollama_model is not None and req.ollama_model.strip():
+            settings.ollama_model = req.ollama_model.strip()
+            env_updates["OLLAMA_MODEL"] = settings.ollama_model
+
+        if env_updates:
+            _upsert_env_file(resolved_env_path, env_updates)
+
+        return _build_llm_status(agent_pipeline.llm_manager)
 
     @app.get("/schemas")
     def list_schemas() -> Dict[str, Any]:

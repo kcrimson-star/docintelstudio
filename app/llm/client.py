@@ -19,7 +19,11 @@ class LLMClientManager:
     """Factory and caller for Instructor-wrapped Vision LLMs with automatic provider detection."""
 
     def __init__(self, provider: Optional[str] = None) -> None:
-        self.configured_provider = (provider or settings.doc_intel_llm_provider).lower()
+        self._provider_override = provider.lower() if provider else None
+
+    @property
+    def configured_provider(self) -> str:
+        return (self._provider_override or settings.doc_intel_llm_provider).lower()
 
     def _is_ollama_available(self) -> bool:
         try:
@@ -30,8 +34,9 @@ class LLMClientManager:
 
     def resolve_provider(self) -> str:
         """Resolve which LLM backend to use ('ollama', 'anthropic', 'openai', or 'heuristic')."""
-        if self.configured_provider in {"ollama", "anthropic", "openai", "heuristic"}:
-            return self.configured_provider
+        configured = self.configured_provider
+        if configured in {"ollama", "anthropic", "openai", "heuristic"}:
+            return configured
 
         if settings.anthropic_api_key:
             return "anthropic"
@@ -40,6 +45,17 @@ class LLMClientManager:
         if self._is_ollama_available():
             return "ollama"
         return "heuristic"
+
+    def active_model(self) -> str:
+        """Return the active model name for the resolved LLM provider."""
+        provider = self.resolve_provider()
+        if provider == "anthropic":
+            return settings.anthropic_model
+        if provider == "openai":
+            return settings.openai_model
+        if provider == "ollama":
+            return settings.ollama_model
+        return "local-deterministic-fallback"
 
     def get_instructor_client(self, provider: Optional[str] = None) -> Tuple[Any, str, str]:
         """Return (instructor_client, provider_name, model_name)."""

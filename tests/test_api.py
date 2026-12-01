@@ -10,6 +10,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 
 from app.api.main import create_app
+from app.config import settings
 from app.pipeline.graph import DocumentIntelligencePipeline
 from app.rag.vector_store import VectorExampleStore
 from app.storage.database import DocumentRepository
@@ -166,3 +167,46 @@ def test_fastapi_full_workflow(tmp_path: Path) -> None:
     mcp_call = client.post("/mcp/call", json={"tool": "list_schemas", "arguments": {}})
     assert mcp_call.status_code == 200
     assert mcp_call.json()["result"]["count"] >= 5
+
+
+def test_llm_settings_endpoints(tmp_path: Path) -> None:
+    db_path = tmp_path / "settings_test.db"
+    env_file = tmp_path / ".env"
+    repo = DocumentRepository(db_path)
+    rag = VectorExampleStore(db_path)
+    pipeline = DocumentIntelligencePipeline(vector_store=rag)
+    app = create_app(repo=repo, vector_store=rag, pipeline=pipeline, env_path=env_file)
+    client = TestClient(app)
+
+    orig_provider = settings.doc_intel_llm_provider
+    orig_ant = settings.anthropic_api_key
+    orig_oai = settings.openai_api_key
+    try:
+        res = client.post(
+            "/settings/llm",
+            json={
+                "provider": "auto",
+                "anthropic_api_key": "sk-ant-test-secret-1234",
+            },
+        )
+        assert res.status_code == 200
+        body = res.json()
+        assert body["active_provider"] == "anthropic"
+        assert body["has_anthropic_key"] is True
+        assert body["anthropic_key_preview"] == "sk-a...1234"
+        assert "sk-ant-test-secret-1234" not in json.dumps(body)
+        assert "ANTHROPIC_API_KEY=sk-ant-test-secret-1234" in env_file.read_text(encoding="utf-8")
+
+        cleared = client.post(
+            "/settings/llm",
+            json={"provider": "auto", "clear_anthropic_key": True, "clear_openai_key": True},
+        )
+        assert cleared.status_code == 200
+        assert cleared.json()["has_anthropic_key"] is False
+
+        bad = client.post("/settings/llm", json={"provider": "unknown_backend"})
+        assert bad.status_code == 400
+    finally:
+        settings.doc_intel_llm_provider = orig_provider
+        settings.anthropic_api_key = orig_ant
+        settings.openai_api_key = orig_oai

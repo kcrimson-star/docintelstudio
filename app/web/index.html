@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DocIntel Studio — Precision Document Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='15' fill='%230b0f19' stroke='%2338bdf8' stroke-opacity='0.4' stroke-width='2'/%3E%3Cpath d='M20 13.5H36.5L45.5 22.5V48.5C45.5 50 44.4 51 43 51H20C18.6 51 17.5 50 17.5 48.5V16C17.5 14.6 18.6 13.5 20 13.5Z' fill='%231e293b' stroke='%2394a3b8' stroke-opacity='0.5'/%3E%3Cpath d='M30.4 25.8L24.4 32L30.4 38.2V34.6L27.9 32L30.4 29.4V25.8ZM33.6 25.8L39.6 32L33.6 38.2V34.6L36.1 32L33.6 29.4V25.8Z' fill='%2338bdf8'/%3E%3Crect x='7' y='31.1' width='50' height='1.8' rx='0.9' fill='%237dd3fc'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #07080c;
@@ -136,16 +137,18 @@
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-mark {
       position: relative;
-      width: 36px; height: 36px;
+      width: 38px; height: 38px;
       border-radius: 11px;
       display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      font-weight: 750;
-      font-size: 13px;
-      letter-spacing: -0.02em;
-      box-shadow: 0 8px 20px -4px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.35);
+      background: transparent;
+      box-shadow: 0 8px 22px -6px rgba(56, 189, 248, 0.42);
+      transition: transform 280ms var(--spring-bounce), box-shadow 240ms ease;
     }
+    .brand:hover .brand-mark {
+      transform: scale(1.06) rotate(-1.5deg);
+      box-shadow: 0 10px 26px -4px rgba(56, 189, 248, 0.62);
+    }
+    .brand-mark svg { width: 38px; height: 38px; display: block; }
     .brand-title { font-weight: 680; font-size: 14.5px; letter-spacing: -0.015em; }
     .brand-sub { font-size: 11.5px; color: var(--text-muted); }
 
@@ -454,12 +457,26 @@
     .conf-track { width: 100%; height: 4px; border-radius: 999px; background: rgba(128, 138, 156, 0.16); overflow: hidden; margin-bottom: 8px; }
     .conf-fill { height: 100%; border-radius: 999px; transition: width 760ms var(--spring); }
 
-    input[type="text"], input[type="number"], select, textarea {
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
       width: 100%; background: var(--bg-elev); color: var(--text);
       border: 1px solid var(--border); border-radius: var(--radius-sm);
       padding: 8px 10px; font-family: inherit; font-size: 13px; outline: none;
       transition: border-color 180ms ease, box-shadow 180ms ease;
     }
+    .trace-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      padding: 10px 12px; border-radius: var(--radius-md);
+      background: rgba(128, 138, 156, 0.05); border: 1px solid var(--border);
+      margin-bottom: 14px; font-size: 11.5px;
+    }
+    .trace-node {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--success-soft); color: var(--success);
+      font-weight: 600;
+    }
+    .trace-node.warn { background: var(--warning-soft); color: var(--warning); }
+    .trace-arrow { color: var(--text-dim); font-size: 11px; }
     textarea.mono, pre.mono { font-family: var(--mono); font-size: 12px; }
     input:focus, select:focus, textarea:focus {
       border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
@@ -597,7 +614,39 @@
     <!-- Floating Liquid Glass Dock -->
     <header class="topbar">
       <div class="brand" id="tour-brand">
-        <div class="brand-mark">DI</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="di-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#171d2e"/>
+                <stop offset="100%" stop-color="#090c14"/>
+              </linearGradient>
+              <linearGradient id="di-doc" x1="18" y1="12" x2="46" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.07"/>
+              </linearGradient>
+              <linearGradient id="di-prism" x1="22" y1="24" x2="42" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#bae6fd"/>
+                <stop offset="50%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#6366f1"/>
+              </linearGradient>
+              <linearGradient id="di-beam" x1="7" y1="32" x2="57" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+                <stop offset="28%" stop-color="#38bdf8" stop-opacity="0.92"/>
+                <stop offset="50%" stop-color="#e0f2fe" stop-opacity="1"/>
+                <stop offset="72%" stop-color="#38bdf8" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect x="2.5" y="2.5" width="59" height="59" rx="16" fill="url(#di-bg)" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+            <path d="M20 13.5H36.5L45.5 22.5V48.5C45.5 49.88 44.38 51 43 51H20C18.62 51 17.5 49.88 17.5 48.5V16C17.5 14.62 18.62 13.5 20 13.5Z" fill="url(#di-doc)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.2"/>
+            <path d="M36.5 13.5V20.5C36.5 21.6 37.4 22.5 38.5 22.5H45.5" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1"/>
+            <path d="M25.5 23.5H31.5C36.2 23.5 39.5 27.1 39.5 32C39.5 36.9 36.2 40.5 31.5 40.5H25.5V23.5Z" fill="#070a11" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.9"/>
+            <path d="M30.4 25.8L24.4 32L30.4 38.2V34.6L27.9 32L30.4 29.4V25.8Z" fill="url(#di-prism)"/>
+            <path d="M33.6 25.8L39.6 32L33.6 38.2V34.6L36.1 32L33.6 29.4V25.8Z" fill="url(#di-prism)"/>
+            <rect x="6" y="31.1" width="52" height="1.8" rx="0.9" fill="url(#di-beam)"/>
+          </svg>
+        </div>
         <div>
           <div class="brand-title">DocIntel Studio</div>
           <div class="brand-sub">Docling · Instructor · LangGraph · sqlite-vec</div>
@@ -618,6 +667,7 @@
           <span>Quick Actions</span><span class="kbd-key">Ctrl K</span>
         </button>
         <span class="status-pill"><span class="pulse-dot"></span><span id="health-label">Connecting…</span></span>
+        <button class="btn btn-sm magnetic" id="btn-llm-setup">LLM Setup</button>
         <button class="btn btn-sm magnetic" id="btn-replay-tour">Tutorial</button>
         <button class="btn btn-sm magnetic" id="btn-theme">Theme</button>
       </div>
@@ -634,9 +684,9 @@
         <div class="kpi-sub">Synced with SQLite + sqlite-vec RAG memory</div>
       </div>
       <div class="spot-card kpi-tile stagger-in" style="--i:1;">
-        <div class="kpi-label"><span>Extraction Engine</span></div>
-        <div class="kpi-val" id="m-provider" style="font-size:20px;padding-top:4px;">auto</div>
-        <div class="kpi-sub">Vision GPU optional · local OCR active</div>
+        <div class="kpi-label"><span>LangGraph Agent</span></div>
+        <div class="kpi-val" id="m-provider" style="font-size:19px;padding-top:4px;">LangGraph · Auto</div>
+        <div class="kpi-sub" id="m-provider-sub">StateGraph + Instructor + RAG</div>
       </div>
       <div class="spot-card kpi-tile stagger-in" style="--i:2;">
         <div class="kpi-label"><span>Dynamic Schemas</span></div>
@@ -710,6 +760,7 @@
               </div>
             </div>
 
+            <div class="trace-strip" id="d-trace"></div>
             <div id="d-errors" style="display:none;padding:11px 14px;border-radius:11px;background:var(--error-soft);border:1px solid rgba(239,68,68,0.28);color:var(--error);font-size:12.5px;margin-bottom:14px;"></div>
 
             <div class="field-grid" id="d-fields"></div>
@@ -834,6 +885,74 @@
     </div>
   </div>
 
+  <!-- LLM & Agent Settings Modal -->
+  <div class="cmd-backdrop" id="llm-backdrop">
+    <div class="cmd-modal" role="dialog" aria-modal="true" style="width:540px;padding:22px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div>
+          <h3 class="card-title" style="font-size:16.5px;margin:0;">LangGraph AI Agent · LLM Configuration</h3>
+          <p class="card-sub" style="margin:3px 0 0;">Configure Claude, OpenAI, or local Ollama. Saved securely to <code>.env</code> and applied live.</p>
+        </div>
+        <button class="btn btn-sm" id="btn-llm-close">Close</button>
+      </div>
+
+      <div id="llm-current-banner" style="padding:10px 12px;border-radius:10px;background:var(--accent-soft);border:1px solid rgba(59,130,246,0.28);font-size:12.5px;margin-bottom:14px;">
+        Active Backend: <strong id="llm-modal-active">loading…</strong>
+      </div>
+
+      <div style="display:grid;gap:12px;">
+        <div>
+          <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">Provider Mode (<code>DOC_INTEL_LLM_PROVIDER</code>)</label>
+          <select id="llm-provider-select">
+            <option value="auto">Auto (Claude -> OpenAI -> Ollama -> Local Fallback)</option>
+            <option value="anthropic">Anthropic Claude Vision (Recommended Cloud)</option>
+            <option value="openai">OpenAI GPT Vision (Cloud)</option>
+            <option value="ollama">Ollama (Local Vision Server)</option>
+            <option value="heuristic">Local Deterministic Fallback (No API Key)</option>
+          </select>
+        </div>
+
+        <div class="field-grid">
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">Anthropic API Key <span id="llm-ant-status"></span></label>
+            <input type="password" id="llm-anthropic-key" placeholder="sk-ant-api03-…" autocomplete="off" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">Anthropic Model</label>
+            <input type="text" id="llm-anthropic-model" value="claude-sonnet-4-20250514" />
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">OpenAI API Key <span id="llm-oai-status"></span></label>
+            <input type="password" id="llm-openai-key" placeholder="sk-proj-…" autocomplete="off" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">OpenAI Model</label>
+            <input type="text" id="llm-openai-model" value="gpt-4o-mini" />
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">Ollama Base URL</label>
+            <input type="text" id="llm-ollama-url" value="http://localhost:11434" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">Ollama Model</label>
+            <input type="text" id="llm-ollama-model" value="qwen2.5vl:7b" />
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;">
+        <button class="btn btn-sm" id="btn-llm-clear">Clear Saved Keys</button>
+        <button class="btn btn-primary magnetic" id="btn-llm-save">Save & Activate</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Spotlight Coach-Mark Tutorial -->
   <div class="tour-backdrop" id="tour-backdrop"></div>
   <div class="tour-spotlight" id="tour-spotlight"></div>
@@ -954,11 +1073,24 @@
 
     document.querySelectorAll(".seg-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
+    function formatProviderLabel(provider) {
+      const map = {
+        anthropic: "LangGraph · Claude",
+        openai: "LangGraph · OpenAI",
+        ollama: "LangGraph · Ollama",
+        heuristic: "LangGraph · Local Fallback",
+      };
+      return map[provider] || `LangGraph · ${provider || "Auto"}`;
+    }
+
     async function loadHealthAndSchemas() {
       try {
         const [h, s] = await Promise.all([fetch("/health").then((r) => r.json()), fetch("/schemas").then((r) => r.json())]);
         document.getElementById("health-label").textContent = "Online";
-        document.getElementById("m-provider").textContent = h.llm_provider || "auto";
+        document.getElementById("m-provider").textContent = formatProviderLabel(h.llm_provider);
+        document.getElementById("m-provider-sub").textContent = h.active_model
+          ? `Model: ${h.active_model} · Click LLM Setup to switch`
+          : "StateGraph + Instructor + RAG";
         state.schemas = s.schemas || [];
         animateNumber(document.getElementById("m-schemas"), state.schemas.length);
         const sel = document.getElementById("upload-doc-type");
@@ -1026,6 +1158,17 @@
       st.textContent = doc.status;
       st.className = "badge " + (doc.status === "approved" ? "badge-approved" : "badge-pending");
       document.getElementById("d-meta").textContent = `${doc.page_count} page(s) · parser: ${doc.parser_backend} · retries: ${doc.retry_count} · ${doc.time_per_page_seconds}s/page`;
+
+      const retryLabel = doc.retry_count > 0 ? `validate (self-corrected x${doc.retry_count})` : "validate (pass)";
+      const hasWarnings = doc.validation_errors && doc.validation_errors.length > 0;
+      document.getElementById("d-trace").innerHTML = `
+        <strong style="margin-right:4px;">LangGraph Trace:</strong>
+        <span class="trace-node">classify (${doc.doc_type})</span><span class="trace-arrow">-></span>
+        <span class="trace-node">retrieve_context</span><span class="trace-arrow">-></span>
+        <span class="trace-node">extract</span><span class="trace-arrow">-></span>
+        <span class="trace-node ${hasWarnings ? "warn" : ""}">${retryLabel}</span><span class="trace-arrow">-></span>
+        <span class="trace-node">confidence</span>
+      `;
 
       const errBox = document.getElementById("d-errors");
       if (doc.validation_errors && doc.validation_errors.length) {
@@ -1211,6 +1354,7 @@
       { label: "Go to Contract Diff", hint: "Compare", run: () => switchTab("diff") },
       { label: "Go to MCP Playground", hint: "Tools", run: () => switchTab("mcp") },
       { label: "Go to Guide & FAQ", hint: "Help", run: () => switchTab("faq") },
+      { label: "Configure LLM / API Keys", hint: "Agent", run: () => openLlmModal() },
       { label: "Replay Guided Tutorial", hint: "Tour", run: () => showTourStep(0) },
       { label: "Toggle Light / Dark Theme", hint: "Theme", run: () => document.getElementById("btn-theme").click() },
       { label: "Refresh Queue", hint: "Sync", run: () => loadDocuments() },
@@ -1238,6 +1382,63 @@
     document.getElementById("btn-cmdk").addEventListener("click", openCmdk);
     document.getElementById("cmd-backdrop").addEventListener("click", (e) => { if (e.target.id === "cmd-backdrop") closeCmdk(); });
     document.getElementById("cmd-input").addEventListener("input", (e) => renderCmds(e.target.value));
+
+    // LLM & Agent Settings Modal
+    async function openLlmModal() {
+      document.getElementById("llm-backdrop").classList.add("open");
+      try {
+        const cfg = await fetch("/settings/llm").then((r) => r.json());
+        document.getElementById("llm-modal-active").textContent = `${formatProviderLabel(cfg.active_provider)} (${cfg.active_model})`;
+        document.getElementById("llm-provider-select").value = cfg.configured_provider || "auto";
+        document.getElementById("llm-anthropic-model").value = cfg.anthropic_model || "claude-sonnet-4-20250514";
+        document.getElementById("llm-openai-model").value = cfg.openai_model || "gpt-4o-mini";
+        document.getElementById("llm-ollama-url").value = cfg.ollama_base_url || "http://localhost:11434";
+        document.getElementById("llm-ollama-model").value = cfg.ollama_model || "qwen2.5vl:7b";
+        document.getElementById("llm-anthropic-key").value = "";
+        document.getElementById("llm-openai-key").value = "";
+        document.getElementById("llm-ant-status").textContent = cfg.has_anthropic_key ? `(Saved: ${cfg.anthropic_key_preview})` : "(Not set)";
+        document.getElementById("llm-oai-status").textContent = cfg.has_openai_key ? `(Saved: ${cfg.openai_key_preview})` : "(Not set)";
+      } catch {
+        document.getElementById("llm-modal-active").textContent = "Unable to reach /settings/llm";
+      }
+    }
+    function closeLlmModal() { document.getElementById("llm-backdrop").classList.remove("open"); }
+    document.getElementById("btn-llm-setup").addEventListener("click", openLlmModal);
+    document.getElementById("m-provider").style.cursor = "pointer";
+    document.getElementById("m-provider").addEventListener("click", openLlmModal);
+    document.getElementById("btn-llm-close").addEventListener("click", closeLlmModal);
+    document.getElementById("llm-backdrop").addEventListener("click", (e) => { if (e.target.id === "llm-backdrop") closeLlmModal(); });
+    document.getElementById("btn-llm-save").addEventListener("click", async () => {
+      const payload = {
+        provider: document.getElementById("llm-provider-select").value,
+        anthropic_model: document.getElementById("llm-anthropic-model").value,
+        openai_model: document.getElementById("llm-openai-model").value,
+        ollama_base_url: document.getElementById("llm-ollama-url").value,
+        ollama_model: document.getElementById("llm-ollama-model").value,
+      };
+      const antKey = document.getElementById("llm-anthropic-key").value.trim();
+      const oaiKey = document.getElementById("llm-openai-key").value.trim();
+      if (antKey) payload.anthropic_api_key = antKey;
+      if (oaiKey) payload.openai_api_key = oaiKey;
+      const res = await fetch("/settings/llm", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+      });
+      if (!res.ok) { toast("Failed to save LLM settings", true); return; }
+      const updated = await res.json();
+      await loadHealthAndSchemas();
+      toast(`Activated ${formatProviderLabel(updated.active_provider)} (${updated.active_model})`);
+      closeLlmModal();
+    });
+    document.getElementById("btn-llm-clear").addEventListener("click", async () => {
+      await fetch("/settings/llm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ provider: "auto", clear_anthropic_key: true, clear_openai_key: true }),
+      });
+      await loadHealthAndSchemas();
+      await openLlmModal();
+      toast("Cleared saved cloud API keys");
+    });
 
     // Guided Bubble Tutorial
     function showTourStep(index) {
@@ -1283,7 +1484,7 @@
 
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmdk(); return; }
-      if (e.key === "Escape") { closeCmdk(); closeTour(); return; }
+      if (e.key === "Escape") { closeCmdk(); closeLlmModal(); closeTour(); return; }
       if (document.getElementById("tour-bubble").classList.contains("active")) {
         if (e.key === "ArrowRight") document.getElementById("tour-next").click();
         if (e.key === "ArrowLeft") document.getElementById("tour-back").click();
