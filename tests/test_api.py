@@ -179,13 +179,32 @@ def test_llm_settings_endpoints(tmp_path: Path) -> None:
     client = TestClient(app)
 
     orig_provider = settings.doc_intel_llm_provider
+    orig_groq = settings.groq_api_key
+    orig_groq_model = settings.groq_model
     orig_ant = settings.anthropic_api_key
     orig_oai = settings.openai_api_key
     try:
-        res = client.post(
+        res_groq = client.post(
             "/settings/llm",
             json={
                 "provider": "auto",
+                "groq_api_key": "gsk_test_groq_key_9876",
+                "groq_model": "qwen/qwen3.8-27b",
+            },
+        )
+        assert res_groq.status_code == 200
+        gbody = res_groq.json()
+        assert gbody["active_provider"] == "groq"
+        assert gbody["active_model"] == "qwen/qwen3.8-27b"
+        assert gbody["has_groq_key"] is True
+        assert gbody["groq_key_preview"] == "gsk_...9876"
+        assert "gsk_test_groq_key_9876" not in json.dumps(gbody)
+        assert "GROQ_API_KEY=gsk_test_groq_key_9876" in env_file.read_text(encoding="utf-8")
+
+        res = client.post(
+            "/settings/llm",
+            json={
+                "provider": "anthropic",
                 "anthropic_api_key": "sk-ant-test-secret-1234",
             },
         )
@@ -199,14 +218,22 @@ def test_llm_settings_endpoints(tmp_path: Path) -> None:
 
         cleared = client.post(
             "/settings/llm",
-            json={"provider": "auto", "clear_anthropic_key": True, "clear_openai_key": True},
+            json={
+                "provider": "auto",
+                "clear_groq_key": True,
+                "clear_anthropic_key": True,
+                "clear_openai_key": True,
+            },
         )
         assert cleared.status_code == 200
+        assert cleared.json()["has_groq_key"] is False
         assert cleared.json()["has_anthropic_key"] is False
 
         bad = client.post("/settings/llm", json={"provider": "unknown_backend"})
         assert bad.status_code == 400
     finally:
         settings.doc_intel_llm_provider = orig_provider
+        settings.groq_api_key = orig_groq
+        settings.groq_model = orig_groq_model
         settings.anthropic_api_key = orig_ant
         settings.openai_api_key = orig_oai

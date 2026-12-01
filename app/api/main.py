@@ -66,8 +66,11 @@ class LLMSettingsRequest(BaseModel):
 
     provider: Optional[str] = Field(
         default=None,
-        description="'auto', 'anthropic', 'openai', 'ollama', or 'heuristic'",
+        description="'auto', 'groq', 'anthropic', 'openai', 'ollama', or 'heuristic'",
     )
+    groq_api_key: Optional[str] = None
+    groq_model: Optional[str] = None
+    clear_groq_key: bool = False
     anthropic_api_key: Optional[str] = None
     anthropic_model: Optional[str] = None
     clear_anthropic_key: bool = False
@@ -78,7 +81,7 @@ class LLMSettingsRequest(BaseModel):
     ollama_model: Optional[str] = None
 
 
-_VALID_PROVIDERS = {"auto", "anthropic", "openai", "ollama", "heuristic"}
+_VALID_PROVIDERS = {"auto", "groq", "anthropic", "openai", "ollama", "heuristic"}
 
 
 def _mask_secret(value: Optional[str]) -> Optional[str]:
@@ -120,6 +123,9 @@ def _build_llm_status(llm_manager: Any) -> Dict[str, Any]:
         "active_model": llm_manager.active_model(),
         "configured_provider": settings.doc_intel_llm_provider,
         "agent_architecture": "LangGraph StateGraph (classify -> retrieve_context -> extract -> validate -> confidence)",
+        "has_groq_key": bool(settings.groq_api_key),
+        "groq_key_preview": _mask_secret(settings.groq_api_key),
+        "groq_model": settings.groq_model,
         "has_anthropic_key": bool(settings.anthropic_api_key),
         "anthropic_key_preview": _mask_secret(settings.anthropic_api_key),
         "anthropic_model": settings.anthropic_model,
@@ -218,6 +224,17 @@ def create_app(
                 )
             settings.doc_intel_llm_provider = normalized_provider
             env_updates["DOC_INTEL_LLM_PROVIDER"] = normalized_provider
+
+        if req.clear_groq_key:
+            settings.groq_api_key = ""
+            env_updates["GROQ_API_KEY"] = ""
+        elif req.groq_api_key is not None and req.groq_api_key.strip():
+            settings.groq_api_key = req.groq_api_key.strip()
+            env_updates["GROQ_API_KEY"] = settings.groq_api_key
+
+        if req.groq_model is not None and req.groq_model.strip():
+            settings.groq_model = req.groq_model.strip()
+            env_updates["GROQ_MODEL"] = settings.groq_model
 
         if req.clear_anthropic_key:
             settings.anthropic_api_key = ""

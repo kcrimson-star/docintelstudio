@@ -33,11 +33,13 @@ class LLMClientManager:
             return False
 
     def resolve_provider(self) -> str:
-        """Resolve which LLM backend to use ('ollama', 'anthropic', 'openai', or 'heuristic')."""
+        """Resolve which LLM backend to use ('groq', 'ollama', 'anthropic', 'openai', or 'heuristic')."""
         configured = self.configured_provider
-        if configured in {"ollama", "anthropic", "openai", "heuristic"}:
+        if configured in {"groq", "ollama", "anthropic", "openai", "heuristic"}:
             return configured
 
+        if settings.groq_api_key:
+            return "groq"
         if settings.anthropic_api_key:
             return "anthropic"
         if settings.openai_api_key:
@@ -49,6 +51,8 @@ class LLMClientManager:
     def active_model(self) -> str:
         """Return the active model name for the resolved LLM provider."""
         provider = self.resolve_provider()
+        if provider == "groq":
+            return settings.groq_model
         if provider == "anthropic":
             return settings.anthropic_model
         if provider == "openai":
@@ -60,6 +64,16 @@ class LLMClientManager:
     def get_instructor_client(self, provider: Optional[str] = None) -> Tuple[Any, str, str]:
         """Return (instructor_client, provider_name, model_name)."""
         active = provider or self.resolve_provider()
+
+        if active == "groq":
+            from openai import OpenAI
+
+            raw_client = OpenAI(
+                base_url=settings.groq_base_url.rstrip("/"),
+                api_key=settings.groq_api_key,
+            )
+            client = instructor.from_openai(raw_client, mode=instructor.Mode.JSON)
+            return client, "groq", settings.groq_model
 
         if active == "ollama":
             from openai import OpenAI

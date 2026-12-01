@@ -891,7 +891,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <div>
           <h3 class="card-title" style="font-size:16.5px;margin:0;">LangGraph AI Agent · LLM Configuration</h3>
-          <p class="card-sub" style="margin:3px 0 0;">Configure Claude, OpenAI, or local Ollama. Saved securely to <code>.env</code> and applied live.</p>
+          <p class="card-sub" style="margin:3px 0 0;">Configure Groq Cloud Vision, Claude, OpenAI, or Ollama. Saved securely to <code>.env</code> and applied live.</p>
         </div>
         <button class="btn btn-sm" id="btn-llm-close">Close</button>
       </div>
@@ -904,12 +904,24 @@
         <div>
           <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">Provider Mode (<code>DOC_INTEL_LLM_PROVIDER</code>)</label>
           <select id="llm-provider-select">
-            <option value="auto">Auto (Claude -> OpenAI -> Ollama -> Local Fallback)</option>
-            <option value="anthropic">Anthropic Claude Vision (Recommended Cloud)</option>
+            <option value="auto">Auto (Groq -> Claude -> OpenAI -> Ollama -> Local)</option>
+            <option value="groq">Groq Cloud Vision (Qwen 3.8 27B - Active)</option>
+            <option value="anthropic">Anthropic Claude Vision (Cloud)</option>
             <option value="openai">OpenAI GPT Vision (Cloud)</option>
             <option value="ollama">Ollama (Local Vision Server)</option>
             <option value="heuristic">Local Deterministic Fallback (No API Key)</option>
           </select>
+        </div>
+
+        <div class="field-grid">
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">Groq API Key <span id="llm-groq-status"></span></label>
+            <input type="password" id="llm-groq-key" placeholder="gsk_…" autocomplete="off" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">Groq Vision Model</label>
+            <input type="text" id="llm-groq-model" value="qwen/qwen3.8-27b" />
+          </div>
         </div>
 
         <div class="field-grid">
@@ -1075,6 +1087,7 @@
 
     function formatProviderLabel(provider) {
       const map = {
+        groq: "LangGraph · Groq Vision",
         anthropic: "LangGraph · Claude",
         openai: "LangGraph · OpenAI",
         ollama: "LangGraph · Ollama",
@@ -1390,12 +1403,15 @@
         const cfg = await fetch("/settings/llm").then((r) => r.json());
         document.getElementById("llm-modal-active").textContent = `${formatProviderLabel(cfg.active_provider)} (${cfg.active_model})`;
         document.getElementById("llm-provider-select").value = cfg.configured_provider || "auto";
+        document.getElementById("llm-groq-model").value = cfg.groq_model || "qwen/qwen3.8-27b";
         document.getElementById("llm-anthropic-model").value = cfg.anthropic_model || "claude-sonnet-4-20250514";
         document.getElementById("llm-openai-model").value = cfg.openai_model || "gpt-4o-mini";
         document.getElementById("llm-ollama-url").value = cfg.ollama_base_url || "http://localhost:11434";
         document.getElementById("llm-ollama-model").value = cfg.ollama_model || "qwen2.5vl:7b";
+        document.getElementById("llm-groq-key").value = "";
         document.getElementById("llm-anthropic-key").value = "";
         document.getElementById("llm-openai-key").value = "";
+        document.getElementById("llm-groq-status").textContent = cfg.has_groq_key ? `(Saved: ${cfg.groq_key_preview})` : "(Not set)";
         document.getElementById("llm-ant-status").textContent = cfg.has_anthropic_key ? `(Saved: ${cfg.anthropic_key_preview})` : "(Not set)";
         document.getElementById("llm-oai-status").textContent = cfg.has_openai_key ? `(Saved: ${cfg.openai_key_preview})` : "(Not set)";
       } catch {
@@ -1411,13 +1427,16 @@
     document.getElementById("btn-llm-save").addEventListener("click", async () => {
       const payload = {
         provider: document.getElementById("llm-provider-select").value,
+        groq_model: document.getElementById("llm-groq-model").value,
         anthropic_model: document.getElementById("llm-anthropic-model").value,
         openai_model: document.getElementById("llm-openai-model").value,
         ollama_base_url: document.getElementById("llm-ollama-url").value,
         ollama_model: document.getElementById("llm-ollama-model").value,
       };
+      const groqKey = document.getElementById("llm-groq-key").value.trim();
       const antKey = document.getElementById("llm-anthropic-key").value.trim();
       const oaiKey = document.getElementById("llm-openai-key").value.trim();
+      if (groqKey) payload.groq_api_key = groqKey;
       if (antKey) payload.anthropic_api_key = antKey;
       if (oaiKey) payload.openai_api_key = oaiKey;
       const res = await fetch("/settings/llm", {
@@ -1433,7 +1452,7 @@
       await fetch("/settings/llm", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ provider: "auto", clear_anthropic_key: true, clear_openai_key: true }),
+        body: JSON.stringify({ provider: "auto", clear_groq_key: true, clear_anthropic_key: true, clear_openai_key: true }),
       });
       await loadHealthAndSchemas();
       await openLlmModal();
